@@ -1,0 +1,120 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import BoardroomExample from '../components/BoardroomExample.astro';
+import CtaBand from '../components/CtaBand.astro';
+---
+
+<Base
+  title="Boardroom"
+  description="Dopple Boardroom takes your meeting notes. It gets the words and the speakers right, then pulls out decisions, key dates, next steps and who owes what."
+>
+  <PageHead
+    title="Actions speak louder than words."
+    lead="Nobody reads meeting transcripts. Everyone acts on them. Boardroom gets the words and the speakers right, then pulls out what mattered."
+  />
+
+  <section class="section">
+    <div class="wrap features">
+      <div class="prose">
+        <h2>The mistakes that look fine are the ones that hurt</h2>
+        <p>
+          You’ve learned to give meeting notes a quick once-over before trusting them, because sometimes a name is wrong
+          or an action item lands on the wrong person. But skimming only catches the obvious mistakes. The ones that look
+          fine survive, and turn up later, often in front of someone else.
+        </p>
+        <p>
+          More and more, nobody reads the notes at all. They flow straight into the tools that draft the follow-up and
+          update the CRM. When software does that work, an error just travels, and it arrives somewhere with your name on
+          it.
+        </p>
+
+        <h2>It walks in with context</h2>
+        <p>
+          For notes to be right, the accuracy has to be there before they reach you. Boardroom carries the personal
+          dictionary you’ve built in Dictation, so your acronyms, product names and spellings follow you into meetings.
+          It draws on the apps you connect, like your calendar, so names come from the invite and each line sits with
+          the person who said it.
+        </p>
+      </div>
+      <div class="aside"><BoardroomExample /></div>
+      <div class="prose">
+        <h2>Live during the meeting, sharper after it</h2>
+        <p>
+          You get a live transcript that keeps up while people talk. When the meeting ends, Boardroom re-reads the whole
+          recording with full context, so the final transcript, and everything built on it, comes out sharper.
+        </p>
+
+        <h2>What you get afterwards</h2>
+        <ul>
+          <li>A summary, organised by topic</li>
+          <li>The decisions that were made</li>
+          <li>Key dates and next steps</li>
+          <li>Who owes what</li>
+        </ul>
+        <p>Ask for a follow-up email or a recap, and Boardroom already has what it needs.</p>
+
+        <h2>Find the decision when you need it</h2>
+        <p>
+          A project rarely fits inside one meeting. Ask Boardroom about past meetings, like what you’ve learned from last
+          month’s customer calls, and it answers with links back to the moment each point came from.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand heading="Notes you don’t have to check.">
+    <p>Request a demo and see Boardroom working for yourself.</p>
+  </CtaBand>
+</Base>
+
+<style>
+  .features {
+    display: grid;
+    gap: 2.5rem 5rem;
+  }
+
+  .features h2 {
+    font-size: var(--step-2);
+    font-weight: 740;
+    letter-spacing: -0.015em;
+  }
+
+  .features ul {
+    padding-left: 1.2rem;
+  }
+
+  .features li + li {
+    margin-top: 0.3rem;
+  }
+
+  .features li::marker {
+    color: var(--signal-ink);
+  }
+
+  .aside {
+    max-width: 30rem;
+  }
+
+  @media (min-width: 960px) {
+    .features {
+      grid-template-columns: minmax(0, 38rem) minmax(0, 1fr);
+    }
+    .features > .prose:first-child {
+      grid-column: 1;
+      grid-row: 1;
+    }
+    .aside {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      position: sticky;
+      top: 2rem;
+      align-self: start;
+      margin-top: 0.4rem;
+    }
+    .features > .prose:last-child {
+      grid-column: 1;
+      grid-row: 2;
+    }
+  }
+</style>

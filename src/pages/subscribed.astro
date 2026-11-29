@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+---
+
+<Base title="Subscribed">
+  <div data-ok>
+    <PageHead title="You’re on the list." lead="One email when something worth knowing ships. Nothing else." />
+  </div>
+  <div data-failed hidden>
+    <PageHead
+      title="You’re not subscribed yet."
+      lead="Your email wasn’t saved because of a problem on our side. Try again from the form at the bottom of this page."
+    />
+  </div>
+  <section class="section">
+    <div class="wrap prose">
+      <p><a href="/">Back to the home page</a></p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  if (new URLSearchParams(location.search).has('error')) {
+    document.querySelector<HTMLElement>('[data-ok]')!.hidden = true;
+    document.querySelector<HTMLElement>('[data-failed]')!.hidden = false;
+  }
+</script>

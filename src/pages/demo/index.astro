@@ -1,0 +1,150 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { SITE } from '../../config';
+---
+
+<Base title="Request a demo" description="Request a demo of Dopple Dictation and Boardroom for your team.">
+  <PageHead
+    title="Request a demo"
+    lead="Tell us a little about your team. It takes about a minute, and we’ll email you to find a time."
+  />
+
+  <section class="section">
+    <div class="wrap layout">
+      <form class="demo-form" method="post" action="/api/demo" novalidate>
+        <p class="notice" id="form-error" role="alert" hidden></p>
+
+        <div class="field">
+          <label for="name">Your name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required maxlength="200" />
+        </div>
+        <div class="field">
+          <label for="email">Work email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required maxlength="254" />
+        </div>
+        <div class="field">
+          <label for="company">Company</label>
+          <input id="company" name="company" type="text" autocomplete="organization" required maxlength="200" />
+        </div>
+        <div class="field">
+          <label for="team_size">Team size <span class="optional">(optional)</span></label>
+          <select id="team_size" name="team_size">
+            <option value="">Choose one</option>
+            <option>1–10</option>
+            <option>11–50</option>
+            <option>51–200</option>
+            <option>201–1,000</option>
+            <option>More than 1,000</option>
+          </select>
+        </div>
+        <fieldset>
+          <legend>What would you like to try first?</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="interest" value="both" checked /><span>Both</span></label>
+            <label class="choice"><input type="radio" name="interest" value="dictation" /><span>Dictation</span></label>
+            <label class="choice"><input type="radio" name="interest" value="boardroom" /><span>Boardroom</span></label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="tricky_words">Which words do your current tools get wrong? <span class="optional">(optional)</span></label>
+          <textarea id="tricky_words" name="tricky_words" maxlength="2000" aria-describedby="tricky-help"></textarea>
+          <p class="help" id="tricky-help">Product names, clients, acronyms, colleagues’ names. A few examples is plenty.</p>
+        </div>
+        <div class="hp" aria-hidden="true">
+          <label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+        </div>
+        <div class="actions submit">
+          <button class="button" type="submit">{SITE.cta.label}</button>
+        </div>
+      </form>
+
+      <aside class="next" aria-labelledby="next">
+        <h2 id="next">What happens next</h2>
+        <p>
+          We’ll email you to find a time. In the demo you’ll see Dictation and Boardroom, and we’ll talk through what it
+          takes to train a model for your team.
+        </p>
+        <p class="muted">We only use your details to reply to you. No newsletter unless you ask for one.</p>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('.demo-form');
+  const notice = document.querySelector<HTMLElement>('#form-error');
+  const messages: Record<string, string> = {
+    missing: 'Add your name, work email and company so we can reply.',
+    email: 'That email address doesn’t look right. Check it and try again.',
+    server: 'Your request didn’t go through because of a problem on our side. Try again in a minute.',
+  };
+
+  function show(message: string) {
+    if (!notice) return;
+    notice.textContent = message;
+    notice.hidden = false;
+    notice.focus?.();
+  }
+
+  const error = new URLSearchParams(location.search).get('error');
+  if (error && messages[error]) show(messages[error]);
+
+  form?.addEventListener('submit', (event) => {
+    const required = ['name', 'email', 'company'].map((n) => form.elements.namedItem(n) as HTMLInputElement);
+    const empty = required.find((input) => !input.value.trim());
+    if (empty) {
+      event.preventDefault();
+      show(messages.missing);
+      empty.focus();
+      return;
+    }
+    const email = form.elements.namedItem('email') as HTMLInputElement;
+    if (!email.checkValidity()) {
+      event.preventDefault();
+      show(messages.email);
+      email.focus();
+    }
+  });
+</script>
+
+<style>
+  .layout {
+    display: grid;
+    gap: 3.5rem 6rem;
+  }
+
+  .demo-form {
+    max-width: 34rem;
+  }
+
+  .demo-form .notice {
+    margin-bottom: 1.5rem;
+  }
+
+  .submit {
+    margin-top: 2.25rem;
+  }
+
+  .next {
+    max-width: 24rem;
+  }
+
+  .next h2 {
+    font-size: var(--step-2);
+    font-weight: 740;
+  }
+
+  .next p {
+    margin-top: 0.8rem;
+  }
+
+  @media (min-width: 900px) {
+    .layout {
+      grid-template-columns: minmax(0, 34rem) minmax(0, 24rem);
+    }
+    .next {
+      padding-top: 0.3rem;
+    }
+  }
+</style>

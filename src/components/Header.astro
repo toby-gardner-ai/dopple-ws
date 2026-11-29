@@ -1,0 +1,22 @@
+---
+import { NAV, SITE } from '../config';
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+---
+
+<header class="site-header">
+  <a class="wordmark" href="/" aria-label="Dopple home">dopple<span class="caret" aria-hidden="true"></span></a>
+  <nav class="site-nav" aria-label="Main">
+    <ul>
+      {
+        NAV.map((item) => (
+          <li>
+            <a href={item.href} aria-current={path === item.href ? 'page' : undefined}>
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+  <a class="button header-cta" href={SITE.cta.href}>{SITE.cta.label}</a>
+</header>

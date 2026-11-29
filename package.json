@@ -1,0 +1,20 @@
+{
+  "name": "dopple-ws",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro build && wrangler dev",
+    "deploy": "astro build && wrangler deploy",
+    "types": "wrangler types worker/worker-configuration.d.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.0",
+    "astro": "^7.4.13"
+  },
+  "devDependencies": {
+    "wrangler": "^4.169.1"
+  }
+}

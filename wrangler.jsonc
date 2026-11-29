@@ -1,0 +1,23 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // Must match the Worker's name in the Cloudflare dashboard.
+  "name": "dopple-ws",
+  "main": "./worker/index.ts",
+  "compatibility_date": "2026-11-27",
+  "assets": {
+    // Astro builds the site into dist/. Cloudflare serves these files directly.
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // Only form submissions reach the Worker code; everything else is a static file.
+    "run_worker_first": ["/api/*"]
+  },
+  // Demo requests and update sign-ups are stored here. Wrangler creates the
+  // database on the first deploy, so there is no ID to fill in.
+  "d1_databases": [
+    { "binding": "DB", "database_name": "dopple-leads" }
+  ],
+  "workers_dev": true,
+  "preview_urls": true,
+  "observability": { "enabled": true }
+}

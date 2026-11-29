@@ -1,0 +1,52 @@
+---
+import { SITE } from '../config';
+interface Props {
+  heading: string;
+}
+const { heading } = Astro.props;
+---
+
+<section class="dark cta-band" aria-labelledby="cta-heading">
+  <div class="wrap">
+    <h2 id="cta-heading">{heading}</h2>
+    <div class="body"><slot /></div>
+    <div class="actions">
+      <a class="button" href={SITE.cta.href}>{SITE.cta.label}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-band {
+    padding-block: var(--space-section);
+  }
+
+  h2 {
+    max-width: 14em;
+    font-size: clamp(2.2rem, 1.2rem + 4vw, 4rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.04;
+  }
+
+  .body {
+    max-width: var(--measure);
+    margin-top: 1.5rem;
+    color: var(--on-dark-2);
+    font-size: var(--step-1);
+    line-height: 1.5;
+  }
+
+  .body :global(p + p) {
+    margin-top: 0.8em;
+  }
+
+  .body :global(.stakes) {
+    color: var(--on-dark);
+    font-weight: 700;
+  }
+
+  .actions {
+    margin-top: 2.25rem;
+  }
+</style>

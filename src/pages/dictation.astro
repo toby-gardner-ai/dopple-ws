@@ -1,0 +1,110 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import DictationExample from '../components/DictationExample.astro';
+import CtaBand from '../components/CtaBand.astro';
+---
+
+<Base
+  title="Dictation"
+  description="Dopple Dictation turns your voice into text that reads like you wrote it. It works in any app and learns from the corrections you already make."
+>
+  <PageHead
+    title="Say what you mean to say."
+    lead="Dictation turns your voice into text that reads like you wrote it, not like you spoke it. It works anywhere you can type."
+  />
+
+  <section class="section">
+    <div class="wrap features">
+      <div class="prose">
+        <h2>Talk into any app</h2>
+        <p>
+          Double-tap the hotkey and talk. Your words appear in whatever field you’re in: an email, Slack, a CRM note, a
+          doc, a ticket. No switching apps, no copying and pasting.
+        </p>
+
+        <h2>It writes what you meant</h2>
+        <p>
+          Spoken language is messy. People pause, stutter, ramble and change their minds halfway through a sentence.
+          Dopple passes your speech through a fine-tuned language model that drops the filler and false starts, adds
+          punctuation and formatting, and writes what you actually meant. It does this as you speak.
+        </p>
+      </div>
+      <div class="aside"><DictationExample /></div>
+      <div class="prose">
+        <h2>It learns from the fixes you already make</h2>
+        <p>
+          When you correct a word Dopple got wrong, it notices. It adds the right word to your vocabulary and lets you
+          know it took. You don’t fill in forms or train anything by hand.
+        </p>
+        <p>
+          A mistake you fix once tends to stay fixed. That matters most for the words generic tools always miss: product
+          names, client names, acronyms, your colleagues’ surnames.
+        </p>
+
+        <h2>A model that’s only yours</h2>
+        <p>
+          Your corrections and recordings train a personal layer on top of the speech model, fitted to your voice, your
+          accent and your vocabulary. A new version only replaces your current one if it scores better on your own
+          speech, so an update never quietly makes things worse.
+        </p>
+        <p>Transcription runs on your Mac, so it’s fast.</p>
+
+        <h2>Word lists for each kind of work</h2>
+        <p>
+          Keep separate word lists for a client account, a product launch or a technical project. Each one steers
+          transcription toward the right terms from the first sentence.
+        </p>
+
+        <h2>It knows where you’re typing</h2>
+        <p>
+          In a code editor or terminal, Dopple cleans up common code-formatting mistakes before the text arrives. Python
+          today, more languages coming. Everywhere else, it writes normal prose.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand heading="Stop fixing what you said.">
+    <p>Request a demo and see Dictation working for yourself.</p>
+  </CtaBand>
+</Base>
+
+<style>
+  .features {
+    display: grid;
+    gap: 2.5rem 5rem;
+  }
+
+  .features h2 {
+    font-size: var(--step-2);
+    font-weight: 740;
+    letter-spacing: -0.015em;
+  }
+
+  .aside {
+    max-width: 30rem;
+  }
+
+  @media (min-width: 960px) {
+    .features {
+      grid-template-columns: minmax(0, 38rem) minmax(0, 1fr);
+    }
+    .features > .prose:first-child {
+      grid-column: 1;
+      grid-row: 1;
+    }
+    .aside {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      position: sticky;
+      top: 2rem;
+      align-self: start;
+      margin-top: 0.4rem;
+    }
+    .features > .prose:last-child {
+      grid-column: 1;
+      grid-row: 2;
+    }
+  }
+</style>

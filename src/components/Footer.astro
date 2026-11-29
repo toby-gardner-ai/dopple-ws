@@ -1,0 +1,44 @@
+---
+import { NAV, SITE } from '../config';
+const year = new Date().getFullYear();
+---
+
+<footer class="dark">
+  <div class="wrap site-footer">
+    <div class="footer-grid">
+      <form class="updates" method="post" action="/api/updates">
+        <label for="updates-email">Get the occasional update</label>
+        <p class="hint" id="updates-hint">One email when something worth knowing ships. Nothing else.</p>
+        <div class="row">
+          <input
+            id="updates-email"
+            type="email"
+            name="email"
+            required
+            autocomplete="email"
+            placeholder="you@company.com"
+            aria-describedby="updates-hint"
+          />
+          <div class="hp" aria-hidden="true">
+            <label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+          </div>
+          <button class="button" type="submit">Subscribe</button>
+        </div>
+      </form>
+      <nav class="footer-nav" aria-label="Footer">
+        <ul>
+          <li><a href="/">Home</a></li>
+          {
+            NAV.map((item) => (
+              <li>
+                <a href={item.href}>{item.label}</a>
+              </li>
+            ))
+          }
+          <li><a href={SITE.cta.href}>{SITE.cta.label}</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="legal">© {year} Dopple</p>
+  </div>
+</footer>

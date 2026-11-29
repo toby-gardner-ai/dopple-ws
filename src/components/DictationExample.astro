@@ -1,0 +1,64 @@
+---
+// A small before-and-after of Dictation, using the same strike-through as the home page headline.
+---
+
+<figure class="example">
+  <p class="where">In Slack</p>
+  <div class="said">
+    <p class="label">You said</p>
+    <p>
+      <s>Hey, um,</s> can you <s>push the — actually, can we</s> move the Q3 review to <s>uh,</s> Thursday?
+    </p>
+  </div>
+  <div class="wrote">
+    <p class="label">Dopple wrote</p>
+    <p>Can you move the Q3 review to Thursday?</p>
+  </div>
+  <figcaption class="sr-only">Example: a spoken sentence with filler words, and the clean sentence Dopple types.</figcaption>
+</figure>
+
+<style>
+  .example {
+    padding: 1.5rem 1.6rem 1.7rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    background: var(--paper);
+  }
+
+  .where {
+    color: var(--ink-2);
+    font-size: 0.9375rem;
+    font-weight: 700;
+  }
+
+  .label {
+    color: var(--ink-2);
+    font-size: 0.9375rem;
+  }
+
+  .said,
+  .wrote {
+    margin-top: 1.1rem;
+  }
+
+  .said p:last-child {
+    color: var(--ink-2);
+  }
+
+  s {
+    text-decoration-color: var(--signal-ink);
+    text-decoration-thickness: 0.12em;
+    color: #84918f;
+  }
+
+  .wrote p:last-child {
+    font-size: var(--step-1);
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  .wrote {
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--rule);
+  }
+</style>
