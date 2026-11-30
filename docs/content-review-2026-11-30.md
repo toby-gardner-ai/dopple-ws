@@ -23,9 +23,7 @@ Four reviewers each applied one framework to the whole site: StoryBrand (Donald 
 - **A4/A22 (Godin, Nudge):** "Transcription runs on the Mac. Each person's speech is transcribed on their own computer." Never "stays on the Mac".
 - **A7 (Nudge):** step 2 body "Each person reads it once, which gives their model a head start." The real scripts are generic (the app ships a standard reading passage).
 - **A16 (Nudge):** row reads "each person's personal layer".
-- **Trainer screenshot (all):** generic scripts. Crop to scripts + Record for Home step 2. The full tab, with the "10+ reviewed transcriptions → Train Model" checklist, goes on Your model, so the effort isn't understated. "No training sessions" is dropped in favour of "Light on effort".
-- **Bubble (Godin):** no highlight inside the other app's field.
-- **Live panel (SB, Godin, Pull, Nudge):** the hint visibly comes from a note, with no past-meeting recall. Captioned as reminders from your own notes; no Zoom/Meet/Teams named.
+- "No training sessions" is dropped in favour of "Light on effort".
 - **A18 (SB, optional):** "Next: summaries…" line not added (SB can live without it).
 
 
@@ -34,6 +32,24 @@ Four reviewers each applied one framework to the whole site: StoryBrand (Donald 
 - About's metric paragraph had the same problem, plus an unbacked "safer". It now reads "we train a model for each person on your team."
 - Boardroom: "a name on every line" became "names on the speakers" (names come from Voice Profiles), "accurate record you can rely on" became "a record of who said what", and the closing band now reads "Know who said what."
 - Dictation: "A model that's only yours" became "A personal layer that learns only from you".
+
+## Product screens (second panel, same day)
+
+The first set of screenshots was recreated from the internal prototype, which isn't meant to represent the product. They were replaced. A fresh panel of four reviewers (same frameworks) chose and specified new screens. They worked only from the site copy, the messaging above, and a functions-only list of what the product does today, and never saw the prototype or the repo. All four agreed on four screens, and the setup screen won the fifth slot two votes to one each:
+
+1. **The update check** (Your model, and a crop on Home): one person's model shows two checks. One scored better and is now in use; one didn't score better, so they kept their current model. No scores, dates or version numbers.
+2. **Learned "Ruairí"** (Dictation, Home step 3): fixing a name once in an email, with Dopple confirming it was added to the vocabulary.
+3. **Dictating into an AI assistant** (Home products, Dictation): messy speech in, a clean request out, with names right and a word list in use.
+4. **Boardroom on a call** (Boardroom, Home products): a separate panel floating over a video call, with named speakers, an unnamed "Speaker 3", and a reminder from the person's own notes.
+5. **One short read** (Home step 2, Your model): the setup passage, shown as an excerpt.
+
+In their final check the panel found nothing false. They had these fixed:
+- the call panel looked built into the video app;
+- the assistant window copied a well-known assistant's look;
+- the setup screen highlighted reading position, which isn't a feature;
+- a few layout issues.
+
+The cast is fictional throughout: Halden Freight, Priya Raman, Ruairí Kehoe, Adaeze Okonkwo at Brightwater, project Kestrel.
 
 ## Open questions for the founder (and what the site says until they are answered)
 1. **Cross-company pooling** (role/industry layers): will it be opt-in? Meanwhile: "Each person's personal layer learns only from them."

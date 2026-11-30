@@ -72,6 +72,9 @@ const answers = [
         them.
       </p>
       <div class="gate-wrap"><UpdateCheck /></div>
+      <div class="update-shot">
+        <Shot name="s1-update" alt="Dopple's Your model window for Priya Raman: built on a small open-source speech model, fine-tuned for her; learns from her recordings and corrections; transcription runs on this Mac. Update checks: the latest was tested on her speech, scored better and is now in use; an earlier one didn't score better, so she kept her current model." caption="What a person sees: their model, what it learns from, and each update check." />
+      </div>
     </div>
   </section>
 
@@ -81,26 +84,17 @@ const answers = [
       <div class="prose">
         <h2 id="effort">What people actually do</h2>
         <p>
-          Each person reads one short passage aloud in the Trainer, which gives their model a head start. After that, they
-          fix words as they normally would.
+          Each person reads one short passage aloud once, which gives their model a head start. After that, they fix words
+          as they normally would.
         </p>
         <p>
-          In the Transcriptions tab they can also mark anything right or wrong. Once there are enough reviewed
+          In their history they can also mark anything right or wrong. Once there are enough reviewed
           transcriptions, a new version of their model can be trained, and it only replaces the current one if it scores
           better.
         </p>
       </div>
       <div class="shots">
-        <Shot
-          name="transcriptions"
-          alt="The Transcriptions tab in the Dopple app: recent dictations with when, where (Slack, VS Code, Mail, Terminal) and the text, some marked correct or incorrect, with Correct, Edit, Save, Play and Refresh buttons."
-          caption="Transcriptions: everything you’ve dictated, where you dictated it, and whether it came back right."
-        />
-        <Shot
-          name="trainer"
-          alt="The Trainer tab in the Dopple app: short passages to read aloud, recording controls, a checklist of reviewed transcriptions, and a Train Model button."
-          caption="Trainer: read a short passage, and train a new version once enough transcriptions are reviewed."
-        />
+        <Shot name="s5-setup" alt="Dopple's setup screen: Give your model a head start. A short passage to read aloud once, with recording in progress and a Finish button. After this, just fix words as you normally would." caption="The whole setup: one short read-through." />
       </div>
     </div>
   </section>
@@ -196,6 +190,11 @@ const answers = [
 
   .gate-wrap {
     margin-top: 2.5rem;
+  }
+
+  .update-shot {
+    max-width: 44rem;
+    margin-top: 3rem;
   }
 
   .shots {

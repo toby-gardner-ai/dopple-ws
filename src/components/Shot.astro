@@ -1,20 +1,20 @@
 ---
-// A screen from the Dopple app. Images are recreated from the app's own
-// interface (tabs, columns, buttons and messages match the code); the
-// example content is illustrative.
+// A product screen. These are concept designs of Dopple's interface, drawn
+// for the website; they only show things the product does today. Names and
+// messages are illustrative.
 interface Props {
-  name: 'bubble' | 'trainer' | 'trainer-step' | 'transcriptions' | 'live-panel' | 'menubar';
+  name: 's1-update' | 's1-update-crop' | 's2-learned' | 's3-assistant' | 's4-boardroom' | 's5-setup';
   alt: string;
   caption?: string;
   eager?: boolean;
 }
 const sizes: Record<Props['name'], [number, number]> = {
-  bubble: [732, 336],
-  trainer: [872, 645],
-  'trainer-step': [872, 492],
-  transcriptions: [872, 605],
-  'live-panel': [492, 528],
-  menubar: [872, 442],
+  's1-update': [872, 576],
+  's1-update-crop': [872, 426],
+  's2-learned': [812, 450],
+  's3-assistant': [872, 442],
+  's4-boardroom': [1012, 652],
+  's5-setup': [872, 564],
 };
 const { name, alt, caption, eager = false } = Astro.props;
 const [w, h] = sizes[name];
