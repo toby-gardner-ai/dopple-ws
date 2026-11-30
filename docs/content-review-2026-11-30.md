@@ -51,15 +51,17 @@ In their final check the panel found nothing false. They had these fixed:
 
 The cast is fictional throughout: Halden Freight, Priya Raman, Ruairí Kehoe, Adaeze Okonkwo at Brightwater, project Kestrel.
 
-### Home dashboard
+### Home dashboard, second version (voiceprint)
 
-On the founder's request, the same panel designed each person's home screen, using only what the product does today. It sits on Your model › "What people actually do"; the setup screen stays on Home.
-- **Ready band:** "Ready. Double-tap your hotkey and talk in any app. Dopple works where you type. You don't need to stay here."
-- **Your model:** built on a small open-source model; the personal layer learns only from your recordings and corrections; transcription runs on this Mac; reading done; latest update check "Now in use".
-- **Recent dictations:** three, with replay and right/wrong.
-- **Word lists.**
-- **Boardroom:** record a call, the last call with Speaker 3, the notes reminders come from, and voice profiles.
-- **Left out:** counts, progress, a train button, team or company elements, calendar, search.
+People who saw the first home screen found it uninspiring: it didn't feel like a new interface between staff and their systems. They liked "Not your model, not your AI." but found it underplayed, couldn't see where settings were, and wanted to see what their model looks like while it trains. One suggested cymatics. So the app screens on Your model were redrawn as a dark, voice-first app built around each person's **voiceprint**: a cymatic pattern drawn from the pitch, harmonics and volume of their recordings.
+
+- **Home** (Your model › "What people actually do"): the voiceprint and "Not your model, not your AI." are the top half, with where transcription runs and the latest update check. Below: the ready band, recent dictations with right/wrong, word lists and Boardroom. Settings is always in the side menu.
+- **Your model** (replaces the old update-check screen): a large live pattern while the person reads the head-start passage, a key (pitch sets the symmetry, harmonics add the detail, volume sets the size), and every version of their model as its own pattern: current, one that didn't score better and was never installed, an earlier one, and the open-source base.
+- **Settings:** the update check (always on), what the personal layer learns from, read the passage again, hotkey, microphone, word list, where transcription runs, clear dictation history, Boardroom voice profiles and the notes reminders come from.
+
+**The voiceprint isn't in the app yet.** All three screens carry "Concept design. The voiceprint isn't in the app yet." under the image (the `concept` flag on `Shot`). Remove the flag once it ships. The light screens on Home, Dictation and Boardroom are unchanged, so the site now shows two app styles; restyle them if the dark app becomes the direction.
+
+A working prototype of the voiceprint is in `docs/concepts/voiceprint-prototype.html` (open it in Chrome to use the microphone). The engine is `docs/concepts/cymatics.js`: YIN pitch, spectral centroid and RMS from the Web Audio API, smoothed with lerp and whole-number hysteresis, drawn as a k-fold Chladni field with harmonograph rings on a canvas.
 
 ## Open questions for the founder (and what the site says until they are answered)
 1. **Cross-company pooling** (role/industry layers): will it be opt-in? Meanwhile: "Each person's personal layer learns only from them."

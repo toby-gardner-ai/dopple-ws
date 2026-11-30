@@ -32,7 +32,7 @@ npm run preview   # builds, then runs the full site with the forms on http://loc
 
 ### About the product screens
 
-The product screens are concept designs drawn for the website, not captures of the current app (which is an internal prototype). A separate four-reviewer panel chose and specified them without seeing the prototype. The rule they follow is that a screen can look like anything, but it only shows things the product does today. The names (Halden Freight, Priya Raman, Ruairí Kehoe, Adaeze Okonkwo at Brightwater, project Kestrel) are illustrative. When the real interface ships, replace the images and keep the same file names.
+The product screens are concept designs drawn for the website, not captures of the current app (which is an internal prototype). A separate four-reviewer panel chose and specified them without seeing the prototype. The rule they follow is that a screen can look like anything, but it only shows things the product does today. The exception is the voiceprint on the Your model page (home, Your model and Settings screens): it's a concept, and each of those images says so in its caption. The `concept` flag on `Shot` adds that line; remove it when the voiceprint ships. A working prototype is in `docs/concepts/`. The names (Halden Freight, Priya Raman, Ruairí Kehoe, Adaeze Okonkwo at Brightwater, project Kestrel) are illustrative. When the real interface ships, replace the images and keep the same file names.
 
 ## How the copy is put together
 

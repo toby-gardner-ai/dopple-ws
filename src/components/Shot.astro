@@ -1,29 +1,47 @@
 ---
 // A product screen. These are concept designs of Dopple's interface, drawn
-// for the website; they only show things the product does today. Names and
-// messages are illustrative.
+// for the website. Names and messages are illustrative.
+// Screens marked `concept` show something the app doesn't do yet (the
+// voiceprint), and say so under the image. Remove the flag once it ships.
 interface Props {
-  name: 's1-update' | 's1-update-crop' | 's2-learned' | 's3-assistant' | 's4-boardroom' | 's5-setup' | 's6-dashboard';
+  name:
+    | 's1-update-crop'
+    | 's2-learned'
+    | 's3-assistant'
+    | 's4-boardroom'
+    | 's5-setup'
+    | 's6-dashboard'
+    | 's7-model'
+    | 's8-settings';
   alt: string;
   caption?: string;
+  concept?: boolean;
   eager?: boolean;
 }
 const sizes: Record<Props['name'], [number, number]> = {
-  's1-update': [872, 576],
   's1-update-crop': [872, 426],
   's2-learned': [812, 450],
   's3-assistant': [872, 442],
   's4-boardroom': [1012, 652],
   's5-setup': [872, 564],
-  's6-dashboard': [1092, 855],
+  's6-dashboard': [1312, 1129],
+  's7-model': [1312, 1109],
+  's8-settings': [1312, 831],
 };
-const { name, alt, caption, eager = false } = Astro.props;
+const { name, alt, caption, concept = false, eager = false } = Astro.props;
 const [w, h] = sizes[name];
 ---
 
 <figure class="shot" style={`--w:${w}px`}>
   <img src={`/img/app/${name}.webp`} width={w} height={h} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
-  {caption && <figcaption>{caption}</figcaption>}
+  {
+    (caption || concept) && (
+      <figcaption>
+        {concept && <span class="concept">Concept design. The voiceprint isn’t in the app yet.</span>}
+        {caption}
+      </figcaption>
+    )
+  }
 </figure>
 
 <style>
@@ -40,7 +58,16 @@ const [w, h] = sizes[name];
     font-size: 0.9375rem;
     line-height: 1.45;
   }
+  .concept {
+    display: block;
+    margin-bottom: 0.3rem;
+    color: var(--ink);
+    font-weight: 700;
+  }
   :global(.dark) figcaption {
     color: var(--on-dark-2);
+  }
+  :global(.dark) .concept {
+    color: var(--on-dark);
   }
 </style>
