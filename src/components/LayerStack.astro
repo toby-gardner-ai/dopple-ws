@@ -1,0 +1,85 @@
+---
+// Layers in a Dopple model, most personal first, with honest states.
+const layers = [
+  { name: 'You', text: 'Your voice, your accent and your words. Learns only from you.', state: 'Live', kind: 'you' },
+  { name: 'Your company', text: 'Names and terms shared across your company.', state: 'In development', kind: 'planned' },
+  { name: 'Open speech model', text: 'A small, open-source foundation, fine-tuned by Dopple.', state: 'Live', kind: 'base' },
+];
+---
+
+<ol class="layers" aria-label="Layers in a Dopple model, from most personal to the foundation">
+  {
+    layers.map((l) => (
+      <li class={l.kind}>
+        <h3>{l.name}</h3>
+        <p>{l.text}</p>
+        <span class="state">{l.state}</span>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .layers {
+    display: grid;
+    gap: 0.5rem;
+    max-width: 36rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.15rem 1rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    background: var(--paper);
+  }
+
+  h3 {
+    font-size: var(--step-0);
+  }
+
+  p {
+    grid-column: 1;
+    color: var(--ink-2);
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .state {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: baseline;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--signal-ink);
+  }
+
+  .you {
+    border-color: var(--graphite);
+    background: var(--graphite);
+    color: var(--on-dark);
+    box-shadow: inset 4px 0 0 var(--signal);
+  }
+
+  .you p {
+    color: var(--on-dark-2);
+  }
+
+  .you .state {
+    color: var(--signal);
+  }
+
+  .planned {
+    border-style: dashed;
+    border-color: var(--ink-2);
+    background: transparent;
+  }
+
+  .planned .state {
+    color: var(--ink-2);
+  }
+</style>

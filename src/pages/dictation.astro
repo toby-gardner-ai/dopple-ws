@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import DictationExample from '../components/DictationExample.astro';
 import CtaBand from '../components/CtaBand.astro';
+import Shot from '../components/Shot.astro';
 ---
 
 <Base
@@ -20,7 +21,8 @@ import CtaBand from '../components/CtaBand.astro';
         <h2>Talk into any app</h2>
         <p>
           Double-tap the hotkey and talk. Your words appear in whatever field you’re in: an email, Slack, a CRM note, a
-          doc, a ticket. No switching apps, no copying and pasting.
+          doc, a ticket, or the chat box of the AI assistant your team already uses. No switching apps, no copying and
+          pasting.
         </p>
 
         <h2>It writes what you meant</h2>
@@ -30,25 +32,41 @@ import CtaBand from '../components/CtaBand.astro';
           punctuation and formatting, and writes what you actually meant. It does this as you speak.
         </p>
       </div>
-      <div class="aside"><DictationExample /></div>
+      <div class="aside">
+        <Shot
+          name="menubar"
+          alt="The Dopple menu in the Mac menu bar: Ready to Dictate, a Preset submenu with word lists, Settings, and the hotkey Double-tap Left Command."
+          caption="Dopple lives in your menu bar. Double-tap Left ⌘ to talk; switch word lists from Preset."
+          eager
+        />
+        <DictationExample />
+      </div>
       <div class="prose">
         <h2>It learns from the fixes you already make</h2>
         <p>
           When you correct a word Dopple got wrong, it notices. It adds the right word to your vocabulary and lets you
-          know it took. You don’t fill in forms or train anything by hand.
+          know it took. You don’t fill in forms.
         </p>
+        <Shot
+          name="bubble"
+          alt="A message being written in another app, with a small Dopple bubble reading: Halvorsen — updated!"
+          caption="Fix a word once, and Dopple confirms it learned it."
+        />
         <p>
           A mistake you fix once tends to stay fixed. That matters most for the words generic tools always miss: product
           names, client names, acronyms, your colleagues’ surnames.
         </p>
 
-        <h2>A model that’s only yours</h2>
+        <h2>A personal layer that learns only from you</h2>
         <p>
           Your corrections and recordings train a personal layer on top of the speech model, fitted to your voice, your
           accent and your vocabulary. A new version only replaces your current one if it scores better on your own
-          speech, so an update never quietly makes things worse.
+          speech.
         </p>
-        <p>Transcription runs on your Mac, so it’s fast. <a href="/training/">How training works</a></p>
+        <p>
+          Transcription runs on your Mac: your speech is transcribed on your own computer.{' '}
+          <a href="/your-model/#what-runs-where">See what runs where</a>
+        </p>
 
         <h2>Word lists for each kind of work</h2>
         <p>
@@ -83,6 +101,8 @@ import CtaBand from '../components/CtaBand.astro';
   }
 
   .aside {
+    display: grid;
+    gap: 2rem;
     max-width: 30rem;
   }
 

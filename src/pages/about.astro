@@ -6,54 +6,32 @@ import CtaBand from '../components/CtaBand.astro';
 
 <Base
   title="About"
-  description="Dopple is building the voice OS of every company, with speech models trained on each company’s own words and data."
+  description="Dopple believes the future of AI isn’t bigger models, it’s personalised ones: speech models trained for the people who use them."
 >
   <PageHead
-    title="We’re building the voice OS of every company."
-    lead="Reimagining the primary interface between staff and your systems."
+    title="The future of AI isn’t bigger models. It’s personalised ones."
+    lead="We’re reimagining the primary interface between staff and your systems."
   />
 
   <section class="section">
     <div class="wrap prose about">
       <p class="lead">
-        Earlier this fall, Reid Hoffman wrote about being “voicepilled.” The term borrows from The Matrix, that moment of
-        sudden mental clarity when you realize there’s another way to see the world. For him, being voicepilled was the
-        moment when he started using his voice to interact with technology and unlocked a faster, better way to get
-        things done.
+        General-purpose models are built to please millions of people at once. A voice system at work needs the
+        opposite. It has to respond the moment you speak, and transcribe accurately for your people’s accents, what they
+        do, and the industry you’re in. That kind of reliability comes from training models for the people using them, not
+        from relying solely on a bigger general-purpose model.
       </p>
 
-      <h2>Voice at work</h2>
+      <h2 id="metric">Our metric</h2>
       <p>
-        Voice isn’t a novelty anymore, it’s becoming the way people actually work. ASR is five times faster than typing,
-        and after six months, the average person writes nearly three-quarters of their characters by voice.
-      </p>
-
-      <h2>Not your model, not your data</h2>
-      <p>
-        For businesses, this performance comes from building and training your own models and infrastructure rather than
-        relying solely on general-purpose LLMs. A voice system has to respond the moment you speak, and transcribe
-        accurately based on your employees’ accents, what they do, and the industry you are in. Delivering that kind of
-        reliability is only possible when you train your own models.
+        We measure ourselves against what we call zero edit rate: the share of everything you say that comes back right
+        the first time and needs nothing from you at all. Not close enough to send, and not quick to fix, but genuinely
+        untouched. It’s a deliberately unforgiving way to keep score, and it’s the standard the next few years of our work
+        are set against.
       </p>
       <p>
-        One of the places where we’re seeing this shift take hold the quickest is in engineering. Models trained to
-        understand developer intent make voice coding not just possible but practical. Walk into an office where the team
-        is using Dopple and you’ll see it: engineers quietly coding by voice, shipping faster, and staying in flow.
-      </p>
-      <p>
-        It’s easy to imagine a future where voice becomes primary at work, and the spaces where we work evolve to be
-        built around conversation instead of keyboards.
-      </p>
-      <p>
-        Enterprise is the main frontier for this system. We’re targeting Dopple for teams and larger organizations, with
-        new pricing and enterprise-grade security to help voice spread at work. These are early steps toward a future
-        where every company can collaborate, create, and communicate by voice, with their own models and data safe from
-        ‘big corporate’ like OpenAI, Anthropic, and Google.
-      </p>
-      <p>
-        Our goal is to help every company get voicepilled. To experience that moment when your staff feel the
-        effortlessness and delight that comes from talking instead of typing. We hope you’ll come down the rabbit hole
-        with us into the post-keyboard future.
+        That’s why we train a model for each person on your team. It’s how we close the gap, and how voice gets everywhere
+        people already talk and type.
       </p>
 
       <blockquote class="quote">
@@ -61,32 +39,41 @@ import CtaBand from '../components/CtaBand.astro';
       </blockquote>
 
       <p>
-        So accuracy isn’t one feature among several for us. It’s what decides whether any of this becomes how people live
-        and work, and it’s where the first and largest part of this round is going.
+        So accuracy isn’t one feature among several for us. It decides whether any of this becomes how people work, and
+        it’s where most of our effort goes.
       </p>
 
-      <h2 id="metric">Our metric</h2>
+      <h2>Voice at work</h2>
+      <p>Voice isn’t a novelty anymore. It’s becoming the way people actually work.</p>
       <p>
-        Internally, we measure ourselves against what we call zero edit rate, which is the share of everything you say
-        that comes back right the first time and needs nothing from you at all. Not close enough to send, and not quick to
-        fix, but genuinely untouched. It’s a deliberately unforgiving way to keep score, and it’s the standard the next
-        few years of our work are set against.
+        Engineering is one of the places we expect it to take hold first. Models trained to understand developer intent
+        make voice coding not just possible but practical. Picture an office where the team codes by voice: quiet, fast,
+        and staying in flow.
       </p>
       <p>
-        This is why having custom models, built for your company and staff, closes that gap and makes it safer and faster
-        to get it everywhere people already talk and type.
+        It’s easy to imagine a future where voice becomes primary at work, and the spaces we work in are built around
+        conversation instead of keyboards.
+      </p>
+
+      <h2>Who we’re building for</h2>
+      <p>
+        Teams and larger organisations rolling out AI to their staff. We want every company to collaborate, create and
+        communicate by voice, with each person’s model learning from their own speech and corrections.
+      </p>
+      <p>
+        Our goal is to help every company reach the moment when its staff realise that talking is easier than typing.
       </p>
 
       <h2>Our products</h2>
       <p>
         <a href="/dictation/">Dictation</a> is what you say to your computer. <a href="/boardroom/">Boardroom</a> is what
-        you say to everyone else, by taking notes in your meetings. Both get better as the models underneath them train in
-        the background, just for you and your company.
+        you say to everyone else, starting with your calls. Both get better as the models underneath them learn your
+        people’s words. <a href="/your-model/">How your model is built</a>
       </p>
     </div>
   </section>
 
-  <CtaBand heading="Get your team voicepilled.">
+  <CtaBand heading="Put your team’s voice to work.">
     <p>Request a demo and we’ll show you what talking instead of typing looks like at work.</p>
   </CtaBand>
 </Base>

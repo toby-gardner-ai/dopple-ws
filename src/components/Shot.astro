@@ -1,0 +1,45 @@
+---
+// A screen from the Dopple app. Images are recreated from the app's own
+// interface (tabs, columns, buttons and messages match the code); the
+// example content is illustrative.
+interface Props {
+  name: 'bubble' | 'trainer' | 'trainer-step' | 'transcriptions' | 'live-panel' | 'menubar';
+  alt: string;
+  caption?: string;
+  eager?: boolean;
+}
+const sizes: Record<Props['name'], [number, number]> = {
+  bubble: [732, 336],
+  trainer: [872, 645],
+  'trainer-step': [872, 492],
+  transcriptions: [872, 605],
+  'live-panel': [492, 528],
+  menubar: [872, 442],
+};
+const { name, alt, caption, eager = false } = Astro.props;
+const [w, h] = sizes[name];
+---
+
+<figure class="shot" style={`--w:${w}px`}>
+  <img src={`/img/app/${name}.webp`} width={w} height={h} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .shot {
+    max-width: var(--w);
+  }
+  img {
+    width: 100%;
+    height: auto;
+  }
+  figcaption {
+    margin-top: 0.9rem;
+    color: var(--ink-2);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+  :global(.dark) figcaption {
+    color: var(--on-dark-2);
+  }
+</style>

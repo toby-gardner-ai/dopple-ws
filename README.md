@@ -17,21 +17,29 @@ npm run preview   # builds, then runs the full site with the forms on http://loc
 | Site name, description, the "Request a demo" button, analytics token | `src/config.ts` |
 | Navigation links | `NAV` in `src/config.ts` |
 | Home page | `src/pages/index.astro` |
-| Home page headline animation (the self-editing sentence) | `src/components/HeroEdit.astro` |
+| Home page live demo (the self-editing sentence) | `src/components/HeroEdit.astro` |
+| Your model page, including the "Questions to ask any voice AI" table (confirmed answers only) | `src/pages/your-model.astro` |
 | Dictation page | `src/pages/dictation.astro` |
 | Boardroom page | `src/pages/boardroom.astro` |
 | About page | `src/pages/about.astro` |
 | Demo request form | `src/pages/demo/index.astro` |
-| Product examples (Slack before/after, meeting excerpt) | `src/components/DictationExample.astro`, `src/components/BoardroomExample.astro` |
+| Update-check diagram, layer diagram | `src/components/UpdateCheck.astro`, `src/components/LayerStack.astro` |
+| App screenshots | `public/img/app/*.webp`, placed with `src/components/Shot.astro` |
+| Slack before/after example | `src/components/DictationExample.astro` |
 | Colours, fonts, spacing | `src/styles/global.css` (colours come from the app's Edge Calm palette) |
 | Favicon and link-preview image | `public/favicon.svg`, `public/og.png` |
+| Redirects (e.g. /training → /your-model) | `public/_redirects` |
 | Form handling | `worker/index.ts` |
+
+### About the app screenshots
+
+The screenshots are recreated from the Dopple app's own interface: the tabs, columns, buttons and messages match the code in the Dopple repo (`mac_menubar/`). The window title says "Dopple" where the app currently says "ASR Personalisation", and the example content (names, messages) is illustrative. The Trainer passages are the app's real generic reading passage. Swap in real captures from the app whenever you have them, keeping the same file names.
 
 ## How the copy is put together
 
 Every page follows the same pattern:
 
-- **StoryBrand.** The visitor is the hero and Dopple is the guide. The home page runs: headline, the problem, why Dopple can be trusted with it (zero edit rate), a three-step plan, the products, who it's for, and a closing call to action.
+- **StoryBrand.** The buyer (a CEO or CTO rolling out AI) is the hero and Dopple is the guide. The home page runs: headline, the problem, "Rolling out AI shouldn't be a bet" (the safeguards), zero edit rate, a three-step plan, the products, who it's for, and a closing call to action.
 - **The Power of Pull.** Pages open with what the visitor is already trying to get done (stop losing time to the keyboard, stop checking meeting notes), not with features.
 - **Nudge.** There's one default action, "Request a demo", with the same label everywhere. The form asks for three things and makes the rest optional. A smaller ask (email updates) sits in the footer for people who aren't ready.
 - **Seth Godin.** Plain words, short sentences, and a clear statement of who Dopple is for and who it isn't for.
