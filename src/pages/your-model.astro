@@ -73,14 +73,19 @@ const answers = [
       </p>
       <div class="gate-wrap"><UpdateCheck /></div>
       <div class="update-shot">
-        <Shot name="s1-update" alt="Dopple's Your model window for Priya Raman: built on a small open-source speech model, fine-tuned for her; learns from her recordings and corrections; transcription runs on this Mac. Update checks: the latest was tested on her speech, scored better and is now in use; an earlier one didn't score better, so she kept her current model." caption="What a person sees: their model, what it learns from, and each update check." />
+        <Shot
+          name="s7-model"
+          concept
+          alt="Priya Raman's Your model screen. On the left, a glowing circular pattern drawn live from her voice while she reads, with a key: pitch sets the symmetry, harmonics add the detail, volume sets the size. On the right, the head-start passage she's reading aloud, a timer and a Finish button. Below, the versions of her model: her current one, now in use because it scored better on her speech; a tested one that didn't score better, so she kept her current model; an earlier one it replaced; and the open-source base she started from."
+          caption="Each person can see their own model: a pattern drawn from their voice as they read, and every version, including the one that didn’t score better and was never installed."
+        />
       </div>
     </div>
   </section>
 
   <!-- Where the effort actually goes. -->
   <section class="section" aria-labelledby="effort">
-    <div class="wrap pair">
+    <div class="wrap stacked">
       <div class="prose">
         <h2 id="effort">What people actually do</h2>
         <p>
@@ -94,7 +99,18 @@ const answers = [
         </p>
       </div>
       <div class="shots">
-        <Shot name="s5-setup" alt="Dopple's setup screen: Give your model a head start. A short passage to read aloud once, with recording in progress and a Finish button. After this, just fix words as you normally would." caption="The whole setup: one short read-through." />
+        <Shot
+          name="s6-dashboard"
+          concept
+          alt="Priya Raman's Dopple home screen. The top half is her model: a glowing circular voiceprint drawn from the pitch, harmonics and volume of her recordings, beside the headline Not your model, not your AI. Its personal layer learns only from her voice and corrections, on top of a small open-source base; transcription runs on this Mac; the latest update scored better and is now in use. Below: Ready, double-tap your hotkey and talk in any app, with the Brightwater account word list. Recent dictations to replay and mark right or wrong. Word lists. Boardroom: record a call, and yesterday's call with Priya, Ruairí Kehoe and Speaker 3. Settings sits at the bottom of the side menu."
+          caption="Each person’s home screen starts with their own model. Their dictations, word lists and calls sit underneath, and Settings is always in the side menu."
+        />
+        <Shot
+          name="s8-settings"
+          alt="Dopple Settings. Your model: only install a new version if it scores better on my speech, always on; the personal layer learns from your recordings and corrections only; read the head-start passage again. Dictation: double-tap hotkey, microphone, word list. Privacy: transcription runs on this Mac; dictation history is kept on this Mac, with a Clear history button. Boardroom: voice profiles for Priya Raman and Ruairí Kehoe, anyone else gets a generic label; notes for reminders."
+          concept
+          caption="Settings are one click away, including the update check and where transcription runs."
+        />
       </div>
     </div>
   </section>
@@ -193,13 +209,18 @@ const answers = [
   }
 
   .update-shot {
-    max-width: 44rem;
+    max-width: 68rem;
     margin-top: 3rem;
   }
 
   .shots {
     display: grid;
     gap: 2.5rem;
+  }
+
+  .stacked .shots {
+    max-width: 68rem;
+    margin-top: 2.5rem;
   }
 
   .table-wrap {

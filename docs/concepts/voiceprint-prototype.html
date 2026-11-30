@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dopple voiceprint prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm lab instrument; the voice is the only loud thing on the page.
+   IDEA: a cymatics dish, a lit plate of water you speak into.
+   PICTURE: the live dish itself, filling the left of the first screen.
+   COLOUR and TYPE: Dopple graphite, signal cyan, one lime ring; Atkinson Hyperlegible Next throughout.
+   LAYOUT: dish left, instrument panel right; under 860px it stacks title, dish, controls. */
+:root{color-scheme:dark;--bg:#1c1c1f;--panel:#232327;--panel-2:#2a2a2f;--line:#34343a;--ink:#f0edea;--ink-2:#a3a6a8;--ink-3:#7d8184;--cyan:#00e0d4;--cyan-ink:#7af2ea;--lime:#b4f74a;--red:#f87171}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,3.5vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.brand{font-weight:800;font-size:22px;letter-spacing:-.02em}.brand i{font-style:normal;color:var(--cyan)}
+header .wrap{display:grid;gap:14px}
+h1{margin:0;font-size:clamp(32px,4.4vw,48px);line-height:1.05;letter-spacing:-.025em;text-wrap:balance;max-width:16em}
+.lead{margin:0;max-width:62ch;color:var(--ink-2);font-size:17px}
+main .wrap{display:grid;gap:clamp(20px,3vw,40px);grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}
+.dish{position:sticky;top:16px}
+.fig{position:relative;aspect-ratio:1/1;border-radius:24px;background:radial-gradient(70% 70% at 50% 48%,#1f2c2c 0%,#1c1c1f 72%);border:1px solid var(--line);overflow:hidden}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%}
+.tag{position:absolute;left:18px;top:16px;display:inline-flex;gap:8px;align-items:center;font-weight:700;font-size:14px}
+.tag i{width:9px;height:9px;border-radius:50%;background:var(--ink-3)}
+.tag.live i{background:var(--red);box-shadow:0 0 0 4px rgba(248,113,113,.18)}
+.status{margin:12px 2px 0;color:var(--ink-2);font-size:15px;min-height:1.6em}
+.panel{display:grid;gap:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+h2{margin:0 0 4px;font-size:18px;line-height:1.3}
+.hint{margin:0 0 14px;color:var(--ink-2);font-size:14.5px}
+.sources{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.src{position:relative;display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel-2);color:var(--ink);font:inherit;font-size:15px;font-weight:700;text-align:left;cursor:pointer}
+.src:hover{border-color:#4a4d52}
+.src[aria-pressed=true]{border-color:var(--cyan);background:rgba(0,224,212,.09)}
+.src svg{flex:none;width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:var(--cyan-ink)}
+.src input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.src:focus-within,button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:14px}
+.btn{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.btn.primary{background:var(--cyan);border-color:var(--cyan);color:#0f1a1a}
+.btn:disabled{opacity:.45;cursor:default}
+.check{display:inline-flex;gap:8px;align-items:center;color:var(--ink-2);font-size:15px;min-height:44px;cursor:pointer}
+.check input{width:18px;height:18px;accent-color:var(--cyan)}
+.meter{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-top:1px solid var(--line)}
+.meter:first-of-type{border-top:0;padding-top:4px}
+.meter b{font-size:15px}
+.meter .val{font-variant-numeric:tabular-nums;color:var(--ink);font-size:15px;white-space:nowrap;text-align:right}
+.meter .bar{grid-column:1/-1;height:8px;border-radius:99px;background:#1c1c1f;overflow:hidden}
+.meter .bar span{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,rgba(0,224,212,.45),var(--cyan));transition:width .12s linear}
+.meter input[type=range]{grid-column:1/-1;width:100%;height:28px;accent-color:var(--cyan);display:none;margin:0}
+.hand .meter .bar{display:none}.hand .meter input[type=range]{display:block}
+.meter .to{grid-column:1/-1;color:var(--ink-2);font-size:14px}
+.meter .to em{font-style:normal;color:var(--lime);font-weight:700}
+.kept{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin-top:14px}
+.kept figure{margin:0;padding:8px;border-radius:12px;background:#1c1c1f;border:1px solid var(--line);text-align:center}
+.kept canvas{display:block;width:100%;aspect-ratio:1/1}
+.kept figcaption{font-size:13px;line-height:1.35;color:var(--ink-2)}
+.kept figcaption b{display:block;color:var(--ink);font-size:13.5px}
+.empty{grid-column:1/-1;margin:0;padding:14px;border:1px dashed var(--line);border-radius:12px;color:var(--ink-3);font-size:14.5px}
+.how .wrap{display:grid;gap:18px;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+details{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:4px 20px}
+summary{min-height:52px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+details p,details li{color:var(--ink-2);font-size:15px;max-width:66ch}
+details ul{padding-left:20px}
+code{font-size:14px;color:var(--cyan-ink);overflow-wrap:anywhere}
+.privacy{margin:0;color:var(--ink-2);font-size:15px;align-self:start;padding:16px 0}
+.privacy b{color:var(--ink)}
+@media(max-width:860px){main .wrap,.how .wrap{grid-template-columns:minmax(0,1fr)}.dish{position:static}}
+@media(max-width:420px){.sources{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <span class="brand">dopple<i>|</i></span>
+    <h1>Watch your voice become a pattern.</h1>
+    <p class="lead">A working prototype of the voiceprint in Dopple’s concept screens. Pitch sets the symmetry, harmonics add the detail, and volume sets the size, so every voice draws its own shape.</p>
+  </div>
+</header>
+
+<main class="band" style="padding-top:0">
+  <div class="wrap">
+    <section class="dish" aria-label="Live pattern">
+      <div class="fig" id="fig"><canvas id="cv" aria-hidden="true"></canvas><span class="tag" id="tag"><i></i><span id="tagText">Moving by hand</span></span></div>
+      <p class="status" id="status" aria-live="polite">Drag the sliders, or pick a voice.</p>
+    </section>
+
+    <div class="panel" id="panel">
+      <section class="card">
+        <h2>Pick a voice</h2>
+        <p class="hint">Your microphone works best. The demo voices are synthetic, made in this page.</p>
+        <div class="sources">
+          <button class="src" data-src="mic" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Your microphone</button>
+          <label class="src" id="fileLabel" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 15V4M7 9l5-5 5 5M5 20h14"/></svg>A recording<input type="file" id="file" accept="audio/*" aria-label="Choose a recording"></label>
+          <button class="src" data-src="low" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 12h2l2-5 3 10 3-12 3 9 2-2h3"/></svg>Demo: lower voice</button>
+          <button class="src" data-src="high" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 12h2l1.5-3 1.5 6 1.5-8 1.5 10 1.5-9 1.5 7 1.5-5 1.5 3H21"/></svg>Demo: higher voice</button>
+          <button class="src" data-src="hand" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>By hand</button>
+        </div>
+        <div class="controls">
+          <button class="btn" id="stop" disabled>Stop</button>
+          <label class="check"><input type="checkbox" id="sound" checked>Play the demo voices out loud</label>
+        </div>
+      </section>
+
+      <section class="card hand" id="meters">
+        <h2>What it hears</h2>
+        <p class="hint" id="metersHint">Each sound feature drives one part of the pattern.</p>
+        <div class="meter"><b>Pitch</b><span class="val" id="vPitch">170 Hz</span><span class="bar"><span id="bPitch"></span></span><input type="range" id="rPitch" min="80" max="320" value="170" aria-label="Pitch in hertz"><span class="to">sets the symmetry: <em id="oPetals">7-fold</em></span></div>
+        <div class="meter"><b>Harmonics</b><span class="val" id="vHarm">1,600 Hz</span><span class="bar"><span id="bHarm"></span></span><input type="range" id="rHarm" min="400" max="3600" value="1600" step="10" aria-label="Harmonics in hertz"><span class="to">add the detail: <em id="oDetail">modes 3 and 5</em></span></div>
+        <div class="meter"><b>Volume</b><span class="val" id="vVol">60%</span><span class="bar"><span id="bVol"></span></span><input type="range" id="rVol" min="0" max="100" value="60" aria-label="Volume in percent"><span class="to">sets the size: <em id="oSize">60%</em></span></div>
+      </section>
+
+      <section class="card">
+        <h2>Compare voices</h2>
+        <p class="hint">Keep a pattern, then try another voice. No two voices draw the same shape.</p>
+        <div class="controls" style="margin-top:0"><button class="btn primary" id="keep">Keep this pattern</button><button class="btn" id="clear" hidden>Clear</button></div>
+        <div class="kept" id="kept"><p class="empty">Kept patterns appear here.</p></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<section class="band how" style="padding-top:0">
+  <div class="wrap">
+    <details>
+      <summary>How the pattern is drawn</summary>
+      <p>Each frame, the page measures three things from the sound and smooths them so the shape glides instead of flickering.</p>
+      <ul>
+        <li><b>Pitch</b> (YIN, 70 to 400 Hz) sets the symmetry: 80 Hz gives 5 petals, 320 Hz gives 12.</li>
+        <li><b>Harmonics</b> (the spectral centroid, where the energy in the voice sits) pick the wave modes <code>n</code> and <code>m</code> and the fine ripple on the rings.</li>
+        <li><b>Volume</b> (RMS) sets the size, the ripple depth and the glow.</li>
+      </ul>
+      <p>Two layers make the picture. A Chladni plate, <code>Z = cos(nπx)·cos(mπy) − cos(mπx)·cos(nπy)</code>, folded into a mirrored k-fold kaleidoscope and lit where Z is near zero. On top, harmonograph rings, <code>r(θ) = R + A1·cos(n1·θ) + A2·cos(n2·θ)</code>, locked to the same symmetry. Whole numbers only change when the value moves well past the halfway point, so a wobbling voice doesn’t make the shape jump.</p>
+    </details>
+    <p class="privacy"><b>Nothing is recorded.</b> Sound is measured in this browser tab and thrown away; nothing is saved or sent anywhere.</p>
+  </div>
+</section>
+
+<script>/* Dopple cymatics engine.
+ * Turns voice features into a symmetrical standing-wave pattern, after the
+ * CymaScope idea: a steady tone makes a stable mandala, so a voice is first
+ * reduced to a few smoothed values, then drawn with two layers:
+ *   1. a Chladni field  Z = cos(nπx)cos(mπy) − cos(mπx)cos(nπy), folded into a
+ *      k-fold kaleidoscope so it reads as a mandala; bright where Z ≈ 0
+ *   2. harmonograph rings  r(θ) = R + A1·sin(n1·θ + φ1) + A2·cos(n2·θ + φ2)
+ * Pitch → symmetry (petals), harmonics → wave modes and ring detail,
+ * volume → size and energy. Integers are quantised with hysteresis and
+ * continuous values are lerped, so the shape glides instead of flickering.
+ */
+(function (root) {
+  'use strict';
+
+  const TAU = Math.PI * 2;
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const norm = (v, a, b) => clamp((v - a) / (b - a), 0, 1);
+
+  // ---- Voice features → pattern parameters --------------------------------
+
+  /** Map raw features to target pattern values (not yet smoothed). */
+  function target({ f0 = 160, centroid = 1500, rms = 0.05 }) {
+    const p = norm(f0, 80, 320);
+    const h = norm(centroid, 400, 3600);
+    const e = norm(rms, 0.005, 0.25);
+    return {
+      petals: lerp(5, 12, p), // symmetry order (k)
+      n: lerp(2, 6, h), // Chladni modes
+      m: lerp(3, 9, 1 - Math.abs(h - p)),
+      detail: lerp(9, 22, h), // harmonograph n2
+      energy: e,
+    };
+  }
+
+  /** Quantise with hysteresis so integers don't flicker on small jitter. */
+  function quantise(prev, value, margin = 0.18) {
+    if (prev == null) return Math.round(value);
+    if (value > prev + 0.5 + margin || value < prev - 0.5 - margin) return Math.round(value);
+    return prev;
+  }
+
+  /** A smoother that follows targets over time. */
+  function createSmoother(initial) {
+    const s = Object.assign({ petals: 7, n: 3, m: 5, detail: 14, energy: 0.4 }, initial || {});
+    const q = { petals: Math.round(s.petals), n: Math.round(s.n), m: Math.round(s.m), detail: Math.round(s.detail) };
+    return {
+      update(t, amount = 0.1) {
+        for (const k of ['petals', 'n', 'm', 'detail']) s[k] = lerp(s[k], t[k], amount);
+        s.energy = lerp(s.energy, t.energy, amount * 1.6);
+        q.petals = quantise(q.petals, s.petals);
+        q.n = quantise(q.n, s.n);
+        q.m = quantise(q.m, s.m);
+        if (q.m === q.n) q.m = q.n + 1; // equal modes cancel out
+        q.detail = quantise(q.detail, s.detail);
+        return this.value();
+      },
+      value() {
+        return { petals: q.petals, n: q.n, m: q.m, detail: q.detail, energy: s.energy };
+      },
+    };
+  }
+
+  // ---- Drawing ------------------------------------------------------------
+
+  const fieldCache = new WeakMap();
+
+  /** Render the folded Chladni field into an offscreen canvas. */
+  function chladniField(size, p, phase, palette) {
+    let c = fieldCache.get(palette) || null;
+    if (!c || c.width !== size) {
+      c = typeof OffscreenCanvas !== 'undefined' ? new OffscreenCanvas(size, size) : Object.assign(document.createElement('canvas'), { width: size, height: size });
+      fieldCache.set(palette, c);
+    }
+    const ctx = c.getContext('2d');
+    const img = ctx.createImageData(size, size);
+    const d = img.data;
+    const k = Math.max(3, p.petals);
+    const wedge = TAU / k;
+    const eps = 0.06 + 0.05 * (1 - p.energy);
+    const [r1, g1, b1] = palette.field;
+    for (let y = 0; y < size; y++) {
+      for (let x = 0; x < size; x++) {
+        const ux = (x / (size - 1)) * 2 - 1;
+        const uy = (y / (size - 1)) * 2 - 1;
+        const r = Math.hypot(ux, uy);
+        const i = (y * size + x) * 4;
+        if (r > 1) { d[i + 3] = 0; continue; }
+        // Fold the angle into one mirrored wedge → k-fold mandala symmetry.
+        let th = Math.atan2(uy, ux) + phase;
+        th = ((th % wedge) + wedge) % wedge;
+        th = Math.abs(th - wedge / 2);
+        const fx = r * Math.cos(th) * 0.92;
+        const fy = r * Math.sin(th) * 0.92;
+        const z = Math.cos(p.n * Math.PI * fx) * Math.cos(p.m * Math.PI * fy) - Math.cos(p.m * Math.PI * fx) * Math.cos(p.n * Math.PI * fy);
+        const glow = Math.exp(-(z * z) / (eps * eps));
+        const vignette = Math.pow(Math.max(0, 1 - r / 0.94), 0.9);
+        const a = clamp(glow * vignette * (0.55 + 0.6 * p.energy), 0, 1);
+        d[i] = r1; d[i + 1] = g1; d[i + 2] = b1; d[i + 3] = a * 255;
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+    return c;
+  }
+
+  const PALETTES = {
+    signal: { field: [0, 224, 212], ring: '0,224,212', accent: '180,247,74', core: '240,237,234' },
+    muted: { field: [120, 140, 145], ring: '150,165,170', accent: '170,180,185', core: '200,205,207' },
+  };
+
+  /**
+   * Draw a cymatic pattern.
+   * @param ctx    2D context (draw on a dark background)
+   * @param cx,cy  centre, radius in px
+   * @param p      { petals, n, m, detail, energy }
+   * @param opts   { phase, palette: 'signal'|'muted', fieldRes, rings, glow }
+   */
+  function draw(ctx, cx, cy, radius, p, opts = {}) {
+    const phase = opts.phase || 0;
+    const palette = PALETTES[opts.palette || 'signal'];
+    const rings = opts.rings ?? 12;
+    const glow = opts.glow ?? 1;
+
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+
+    // 0. Faint water-dish glow
+    const dish = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius);
+    dish.addColorStop(0, `rgba(${palette.ring},${0.10 * glow})`);
+    dish.addColorStop(0.6, `rgba(${palette.ring},${0.04 * glow})`);
+    dish.addColorStop(1, `rgba(${palette.ring},0)`);
+    ctx.fillStyle = dish;
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius, 0, TAU);
+    ctx.fill();
+
+    // 1. Chladni field
+    const res = opts.fieldRes || 220;
+    const field = chladniField(res, p, phase * 0.35, palette);
+    ctx.globalAlpha = 0.85 * glow;
+    ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(field, cx - radius, cy - radius, radius * 2, radius * 2);
+    ctx.globalAlpha = 1;
+
+    // 2. Harmonograph rings, all locked to the same k-fold symmetry so they
+    //    interlace into rosettes instead of tangling.
+    const steps = 900;
+    const k = Math.max(3, p.petals);
+    for (let i = 0; i < rings; i++) {
+      const t = (i + 1) / rings;
+      const R = radius * (0.14 + 0.8 * t);
+      const A1 = R * (0.035 + 0.06 * p.energy) * (i % 2 ? 0.8 : 1);
+      const A2 = R * (0.008 + 0.018 * p.energy);
+      const n1 = k * (i % 3 === 2 ? 2 : 1);
+      const n2 = k * Math.max(2, Math.round(p.detail / k));
+      const off = (i % 2) * (Math.PI / k); // alternate rings sit half a petal apart
+      ctx.beginPath();
+      for (let s2 = 0; s2 <= steps; s2++) {
+        const th = (s2 / steps) * TAU;
+        const r = R + A1 * Math.cos(n1 * (th + off) + phase * k * 0.02) + A2 * Math.cos(n2 * (th + off) - phase * 0.3);
+        const x = cx + r * Math.cos(th + phase * 0.05);
+        const y = cy + r * Math.sin(th + phase * 0.05);
+        s2 ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+      }
+      const accent = i === Math.floor(rings * 0.45);
+      const alpha = (accent ? 0.75 : 0.12 + 0.3 * (1 - Math.abs(t - 0.5) * 1.4)) * glow;
+      const colour = accent ? palette.accent : palette.ring;
+      ctx.strokeStyle = `rgba(${colour},${Math.max(0.05, alpha)})`;
+      ctx.lineWidth = Math.max(0.7, radius / 300) * (accent ? 1.5 : 1);
+      ctx.shadowColor = `rgba(${colour},${0.8 * glow})`;
+      ctx.shadowBlur = radius * 0.025 * glow;
+      ctx.stroke();
+    }
+    ctx.shadowBlur = 0;
+
+    // 3. Dish edge and core
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius * 0.995, 0, TAU);
+    ctx.strokeStyle = `rgba(${palette.ring},${0.22 * glow})`;
+    ctx.lineWidth = Math.max(1, radius / 200);
+    ctx.stroke();
+    const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius * 0.07);
+    g.addColorStop(0, `rgba(${palette.core},${0.5 * glow})`);
+    g.addColorStop(1, `rgba(${palette.core},0)`);
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius * 0.07, 0, TAU);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  // ---- Audio feature extraction (Web Audio) -------------------------------
+
+  /** Pitch in Hz from a time-domain frame (YIN), or 0 when quiet or unvoiced. */
+  function pitch(buf, sampleRate, threshold = 0.15) {
+    const n = buf.length;
+    let rms = 0;
+    for (let i = 0; i < n; i++) rms += buf[i] * buf[i];
+    if (Math.sqrt(rms / n) < 0.01) return 0;
+    const minLag = Math.floor(sampleRate / 400);
+    const maxLag = Math.min(Math.floor(sampleRate / 70), Math.floor(n / 2));
+    const w = n - maxLag;
+    const cm = new Float32Array(maxLag + 2);
+    let run = 0;
+    cm[0] = 1;
+    for (let tau = 1; tau <= maxLag + 1 && tau < n - w; tau++) {
+      let d = 0;
+      for (let i = 0; i < w; i++) { const x = buf[i] - buf[i + tau]; d += x * x; }
+      run += d;
+      cm[tau] = run ? (d * tau) / run : 1;
+    }
+    for (let tau = minLag; tau <= maxLag; tau++) {
+      if (cm[tau] < threshold) {
+        while (tau + 1 <= maxLag && cm[tau + 1] < cm[tau]) tau++;
+        const a = cm[tau - 1], b = cm[tau], c = cm[tau + 1];
+        const shift = (a - 2 * b + c) ? (a - c) / (2 * (a - 2 * b + c)) : 0;
+        return sampleRate / (tau + shift);
+      }
+    }
+    return 0;
+  }
+
+  /**
+   * Spectral centroid in Hz: where the energy in the voice sits, between
+   * 80 Hz and 8 kHz. Takes an AnalyserNode's frequency data in decibels
+   * (getFloatFrequencyData) or as bytes (getByteFrequencyData, mapped back to
+   * decibels with the analyser's default -100 to -30 dB range).
+   */
+  function centroid(freq, sampleRate, minDb = -100, maxDb = -30) {
+    const binHz = sampleRate / 2 / freq.length;
+    const lo = Math.max(1, Math.floor(80 / binHz)), hi = Math.min(freq.length - 1, Math.ceil(8000 / binHz));
+    const bytes = freq instanceof Uint8Array;
+    let num = 0, den = 0;
+    for (let i = lo; i <= hi; i++) {
+      const db = bytes ? minDb + (freq[i] / 255) * (maxDb - minDb) : freq[i];
+      if (!isFinite(db)) continue;
+      const amp = Math.pow(10, db / 20);
+      num += i * binHz * amp;
+      den += amp;
+    }
+    return den ? num / den : 0;
+  }
+
+  function rmsOf(buf) {
+    let s = 0;
+    for (let i = 0; i < buf.length; i++) s += buf[i] * buf[i];
+    return Math.sqrt(s / buf.length);
+  }
+
+  root.Cymatics = { target, createSmoother, draw, pitch, centroid, rmsOf, quantise, PALETTES };
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>
+{
+  const C = window.Cymatics;
+  const $ = (id) => document.getElementById(id);
+  const cv = $('cv'), cx2 = cv.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const smoother = C.createSmoother({ petals: 7, n: 3, m: 5, detail: 14, energy: 0.6 });
+  const LABEL = { mic: 'Your microphone', low: 'Lower voice', high: 'Higher voice', hand: 'By hand', file: 'Recording' };
+
+  let lastSrc = 'hand';
+  let mode = 'hand', ctx = null, analyser = null, out = null, nodes = [], timer = 0;
+  let feat = { f0: 170, centroid: 1600, rms: 0.15 };
+  let tBuf = null, fBuf = null, phase = 0.4, last = performance.now(), lastUi = 0;
+
+  // ---- Canvas sizing
+  const fit = () => { const r = $('fig').getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); };
+  const ro = new ResizeObserver(fit); ro.observe($('fig'));
+
+  // ---- Audio graph
+  function ensureCtx() {
+    if (!ctx) {
+      ctx = new (window.AudioContext || window.webkitAudioContext)();
+      analyser = ctx.createAnalyser(); analyser.fftSize = 2048; analyser.smoothingTimeConstant = 0.6;
+      out = ctx.createGain(); out.gain.value = 0;
+      analyser.connect(out); out.connect(ctx.destination);
+      tBuf = new Float32Array(analyser.fftSize); fBuf = new Float32Array(analyser.frequencyBinCount);
+    }
+    if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+    return ctx;
+  }
+  function stopSources() {
+    clearTimeout(timer);
+    for (const n of nodes) { try { n.stop && n.stop(); } catch (e) {} try { n.disconnect(); } catch (e) {} if (n.mediaStream) n.mediaStream.getTracks().forEach((t) => t.stop()); }
+    nodes = [];
+  }
+  function setOut() { if (out) out.gain.setTargetAtTime(mode === 'mic' ? 0 : $('sound').checked ? (mode === 'file' ? 1 : 0.18) : 0, ctx.currentTime, 0.02); }
+
+  // A synthetic talker: a buzzing source shaped by three vowel formants, with syllables and intonation.
+  const VOWELS = [[730, 1090, 2440], [530, 1840, 2480], [270, 2290, 3010], [570, 840, 2410], [300, 870, 2240], [660, 1720, 2410]];
+  function startDemo(kind) {
+    const a = ensureCtx(), base = kind === 'low' ? 108 : 212, fs = kind === 'low' ? 1 : 1.17;
+    const osc = a.createOscillator(); osc.type = 'sawtooth'; osc.frequency.value = base;
+    const env = a.createGain(); env.gain.value = 0; env.connect(analyser);
+    const filters = [0, 1, 2].map((i) => { const f = a.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = [7, 11, 14][i]; const g = a.createGain(); g.gain.value = [1, 0.6, 0.3][i] * 2.2; osc.connect(f); f.connect(g); g.connect(env); return f; });
+    osc.start(); nodes.push(osc, env);
+    let syll = 0;
+    const step = () => {
+      const t = a.currentTime, dur = 0.16 + Math.random() * 0.14, pause = syll % 7 === 6 && Math.random() < 0.7;
+      syll++;
+      if (pause) { env.gain.setTargetAtTime(0, t, 0.03); timer = setTimeout(step, 320 + Math.random() * 200); return; }
+      const v = VOWELS[Math.floor(Math.random() * VOWELS.length)], phrase = (syll % 7) / 7;
+      filters.forEach((f, i) => f.frequency.setTargetAtTime(v[i] * fs, t, 0.025));
+      osc.frequency.setTargetAtTime(base * (1.12 - 0.2 * phrase + (Math.random() - 0.5) * 0.12), t, 0.04);
+      env.gain.setTargetAtTime(0.5 + Math.random() * 0.4, t, 0.02);
+      env.gain.setTargetAtTime(0.12, t + dur * 0.75, 0.03);
+      timer = setTimeout(step, dur * 1000);
+    };
+    step();
+  }
+  async function startMic() {
+    const a = ensureCtx();
+    try {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('unavailable');
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+      if (mode !== 'mic') { stream.getTracks().forEach((t) => t.stop()); return; }
+      const src = a.createMediaStreamSource(stream); src.connect(analyser); nodes.push(src);
+      say('Listening. Talk, hum or read something aloud.');
+    } catch (e) {
+      setMode('idle');
+      say('The microphone is blocked here. Try a recording instead, or open this page as a file in Chrome.');
+    }
+  }
+  async function startFile(file) {
+    const a = ensureCtx();
+    try {
+      const buf = await a.decodeAudioData(await file.arrayBuffer());
+      if (mode !== 'file') return;
+      const src = a.createBufferSource(); src.buffer = buf; src.connect(analyser); src.start(); nodes.push(src);
+      src.onended = () => { if (nodes.includes(src)) { setMode('idle'); say('That recording has finished. The pattern holds the last voice it heard.'); } };
+      say('Playing ' + file.name + '.');
+    } catch (e) { setMode('idle'); say('That file couldn’t be read as audio. Try an MP3, M4A or WAV.'); }
+  }
+
+  // ---- Modes
+  function say(t) { $('status').textContent = t; }
+  function setMode(m) {
+    stopSources(); mode = m;
+    document.querySelectorAll('.src').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.src || 'file') === m)));
+    $('meters').classList.toggle('hand', m === 'hand');
+    $('stop').disabled = m === 'hand' || m === 'idle';
+    $('tag').classList.toggle('live', m !== 'hand' && m !== 'idle');
+    $('tagText').textContent = m === 'idle' ? 'Stopped' : m === 'hand' ? 'Moving by hand' : 'Listening: ' + LABEL[m];
+    $('metersHint').textContent = m === 'hand' ? 'Drag a slider to see what it changes.' : 'Each sound feature drives one part of the pattern.';
+    if (ctx) setOut();
+  }
+  document.querySelectorAll('button.src').forEach((b) => b.addEventListener('click', () => {
+    const s = b.dataset.src;
+    if (s !== 'hand') ensureCtx();
+    setMode(s);
+    if (s === 'low' || s === 'high') { startDemo(s); say('Playing a synthetic demo voice. Keep its pattern, then try the other one.'); }
+    if (s === 'mic') { say('Asking for your microphone…'); startMic(); }
+    if (s === 'hand') { readSliders(); say('Drag the sliders, or pick a voice.'); }
+  }));
+  $('fileLabel').addEventListener('pointerdown', () => ensureCtx());
+  $('file').addEventListener('change', (e) => { const f = e.target.files && e.target.files[0]; if (!f) return; setMode('file'); say('Opening ' + f.name + '…'); startFile(f); e.target.value = ''; });
+  $('stop').addEventListener('click', () => { setMode('idle'); say('Stopped. The pattern holds the last voice it heard.'); });
+  $('sound').addEventListener('change', () => { if (ctx) setOut(); });
+
+  function readSliders() { feat = { f0: +$('rPitch').value, centroid: +$('rHarm').value, rms: 0.005 + (+$('rVol').value / 100) * 0.245 }; }
+  ['rPitch', 'rHarm', 'rVol'].forEach((id) => $(id).addEventListener('input', readSliders));
+
+  // ---- Compare
+  const kept = [];
+  $('keep').addEventListener('click', () => {
+    const p = smoother.value();
+    kept.unshift({ p: Object.assign({}, p, { energy: Math.max(0.45, p.energy) }), who: LABEL[mode === 'idle' ? lastSrc : mode] || 'Pattern', hz: Math.round(feat.f0) });
+    if (kept.length > 6) kept.pop();
+    drawKept();
+  });
+  $('clear').addEventListener('click', () => { kept.length = 0; drawKept(); });
+  function drawKept() {
+    const box = $('kept'); box.textContent = '';
+    $('clear').hidden = !kept.length;
+    if (!kept.length) { const e = document.createElement('p'); e.className = 'empty'; e.textContent = 'Kept patterns appear here.'; box.appendChild(e); return; }
+    for (const k of kept) {
+      const fig = document.createElement('figure'), c = document.createElement('canvas'), cap = document.createElement('figcaption'), b = document.createElement('b');
+      c.width = c.height = 200; b.textContent = k.who; cap.append(b, k.p.petals + '-fold, ' + k.hz + ' Hz');
+      fig.append(c, cap); box.appendChild(fig);
+      C.draw(c.getContext('2d'), 100, 100, 96, k.p, { phase: 0.4, rings: 8, fieldRes: 120 });
+    }
+  }
+
+  // ---- Loop
+  const fmt = (n) => Math.round(n).toLocaleString('en-GB');
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    const listening = mode !== 'hand' && mode !== 'idle';
+    let t;
+    if (listening && analyser) {
+      lastSrc = mode;
+      analyser.getFloatTimeDomainData(tBuf); analyser.getFloatFrequencyData(fBuf);
+      const rms = C.rmsOf(tBuf), f0 = C.pitch(tBuf, ctx.sampleRate);
+      if (f0 && rms > 0.012) { feat = { f0, centroid: C.centroid(fBuf, ctx.sampleRate) || feat.centroid, rms }; t = C.target(feat); }
+      else { feat.rms = rms; t = Object.assign(smoother.value(), { energy: C.target(feat).energy }); }
+    } else if (mode === 'idle') { t = Object.assign(smoother.value(), { energy: 0.25 }); }
+    else { t = C.target(feat); }
+    const p = smoother.update(t, listening ? 0.08 : 0.14);
+    if (!reduce) phase += dt * (0.25 + p.energy * 0.9);
+
+    const W = cv.width, H = cv.height, R = Math.min(W, H) * 0.44 * (0.84 + 0.16 * p.energy);
+    cx2.clearRect(0, 0, W, H);
+    C.draw(cx2, W / 2, H / 2, R, p, { phase, fieldRes: 200, rings: 12 });
+
+    if (now - lastUi > 100) {
+      lastUi = now;
+      const pct = Math.round(Math.min(1, Math.max(0, (feat.rms - 0.005) / 0.245)) * 100);
+      $('vPitch').textContent = fmt(feat.f0) + ' Hz'; $('vHarm').textContent = fmt(feat.centroid) + ' Hz'; $('vVol').textContent = pct + '%';
+      $('bPitch').style.width = Math.min(100, Math.max(0, (feat.f0 - 80) / 2.4)) + '%';
+      $('bHarm').style.width = Math.min(100, Math.max(0, (feat.centroid - 400) / 32)) + '%';
+      $('bVol').style.width = pct + '%';
+      $('oPetals').textContent = p.petals + '-fold'; $('oDetail').textContent = 'modes ' + p.n + ' and ' + p.m; $('oSize').textContent = Math.round(84 + 16 * p.energy) + '%';
+    }
+    requestAnimationFrame(frame);
+  }
+  readSliders(); requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
