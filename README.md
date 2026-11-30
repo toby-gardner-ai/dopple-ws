@@ -24,16 +24,15 @@ npm run preview   # builds, then runs the full site with the forms on http://loc
 | About page | `src/pages/about.astro` |
 | Demo request form | `src/pages/demo/index.astro` |
 | Update-check diagram, layer diagram | `src/components/UpdateCheck.astro`, `src/components/LayerStack.astro` |
-| App screenshots | `public/img/app/*.webp`, placed with `src/components/Shot.astro` |
-| Slack before/after example | `src/components/DictationExample.astro` |
+| Product screens | `public/img/app/*.webp`, placed with `src/components/Shot.astro` |
 | Colours, fonts, spacing | `src/styles/global.css` (colours come from the app's Edge Calm palette) |
 | Favicon and link-preview image | `public/favicon.svg`, `public/og.png` |
 | Redirects (e.g. /training → /your-model) | `public/_redirects` |
 | Form handling | `worker/index.ts` |
 
-### About the app screenshots
+### About the product screens
 
-The screenshots are recreated from the Dopple app's own interface: the tabs, columns, buttons and messages match the code in the Dopple repo (`mac_menubar/`). The window title says "Dopple" where the app currently says "ASR Personalisation", and the example content (names, messages) is illustrative. The Trainer passages are the app's real generic reading passage. Swap in real captures from the app whenever you have them, keeping the same file names.
+The product screens are concept designs drawn for the website, not captures of the current app (which is an internal prototype). A separate four-reviewer panel chose and specified them without seeing the prototype. The rule they follow is that a screen can look like anything, but it only shows things the product does today. The names (Halden Freight, Priya Raman, Ruairí Kehoe, Adaeze Okonkwo at Brightwater, project Kestrel) are illustrative. When the real interface ships, replace the images and keep the same file names.
 
 ## How the copy is put together
 

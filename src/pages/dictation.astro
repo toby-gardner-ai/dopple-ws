@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
-import DictationExample from '../components/DictationExample.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Shot from '../components/Shot.astro';
 ---
@@ -34,12 +33,11 @@ import Shot from '../components/Shot.astro';
       </div>
       <div class="aside">
         <Shot
-          name="menubar"
-          alt="The Dopple menu in the Mac menu bar: Ready to Dictate, a Preset submenu with word lists, Settings, and the hotkey Double-tap Left Command."
-          caption="Dopple lives in your menu bar. Double-tap Left ⌘ to talk; switch word lists from Preset."
+          name="s3-assistant"
+          alt="Dictating into an AI assistant's chat box. The spoken version had filler words and a change of mind; the assistant receives a clean request with Adaeze Okonkwo, Brightwater and Kestrel spelled correctly. A Dopple pill shows the Brightwater account word list in use."
+          caption="Talk to the AI assistant your team already uses. What arrives is what you meant, with the names right."
           eager
         />
-        <DictationExample />
       </div>
       <div class="prose">
         <h2>It learns from the fixes you already make</h2>
@@ -47,11 +45,7 @@ import Shot from '../components/Shot.astro';
           When you correct a word Dopple got wrong, it notices. It adds the right word to your vocabulary and lets you
           know it took. You don’t fill in forms.
         </p>
-        <Shot
-          name="bubble"
-          alt="A message being written in another app, with a small Dopple bubble reading: Halvorsen — updated!"
-          caption="Fix a word once, and Dopple confirms it learned it."
-        />
+        <Shot name="s2-learned" alt="An email to Adaeze Okonkwo about the Kestrel cutover. Ruairí's name has just been corrected from Rory, and a Dopple notice says: Learned “Ruairí”, added to your vocabulary." caption="Fix a word once, and Dopple confirms it learned it." />
         <p>
           A mistake you fix once tends to stay fixed. That matters most for the words generic tools always miss: product
           names, client names, acronyms, your colleagues’ surnames.
