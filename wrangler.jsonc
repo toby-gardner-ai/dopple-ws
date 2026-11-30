@@ -12,10 +12,14 @@
     // Only form submissions reach the Worker code; everything else is a static file.
     "run_worker_first": ["/api/*"]
   },
-  // Demo requests and update sign-ups are stored here. Wrangler creates the
-  // database on the first deploy, so there is no ID to fill in.
+  // Demo requests and update sign-ups are stored here. Previews of pull
+  // requests use the same database, so test submissions land here too.
   "d1_databases": [
-    { "binding": "DB", "database_name": "dopple-leads" }
+    {
+      "binding": "DB",
+      "database_name": "dopple-leads",
+      "database_id": "a8d9aa5b-f0c5-4ee6-b01b-070edae75460"
+    }
   ],
   "workers_dev": true,
   "preview_urls": true,
