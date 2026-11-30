@@ -61,6 +61,8 @@ People who saw the first home screen found it uninspiring: it didn't feel like a
 
 **The voiceprint isn't in the app yet.** All three screens carry "Concept design. The voiceprint isn't in the app yet." under the image (the `concept` flag on `Shot`). Remove the flag once it ships. The light screens on Home, Dictation and Boardroom are unchanged, so the site now shows two app styles; restyle them if the dark app becomes the direction.
 
+On the founder's request the voiceprint also leads the home page: it turns beside the headline, replaying the pitch, harmonics and volume measured from the prototype's higher demo voice, with no sound. The self-editing sentence moved beside "Mistakes don't stay in the notes anymore." and now plays when it scrolls into view.
+
 A working prototype of the voiceprint is in `docs/concepts/voiceprint-prototype.html` (open it in Chrome to use the microphone). The engine is `docs/concepts/cymatics.js`: YIN pitch, spectral centroid and RMS from the Web Audio API, smoothed with lerp and whole-number hysteresis, drawn as a k-fold Chladni field with harmonograph rings on a canvas.
 
 ## Open questions for the founder (and what the site says until they are answered)

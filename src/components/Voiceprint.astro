@@ -1,0 +1,118 @@
+---
+// The rotating voiceprint beside the home page headline. It replays 16
+// seconds of pitch, harmonics and volume measured from the "higher voice"
+// demo in docs/concepts/voiceprint-prototype.html (src/lib/voiceprint-demo.json),
+// so no audio plays and no microphone is used. With reduced motion it draws
+// one still pattern.
+---
+
+<div class="voiceprint" data-voiceprint>
+  <canvas role="img" aria-label="A voiceprint: a glowing circular pattern drawn from a voice’s pitch, harmonics and volume, turning slowly as the voice speaks."></canvas>
+</div>
+
+<script>
+  import '../lib/cymatics.js';
+  import demo from '../lib/voiceprint-demo.json';
+
+  type Params = { petals: number; n: number; m: number; detail: number; energy: number };
+  type Features = { f0?: number; centroid?: number; rms?: number };
+  type Engine = {
+    target(f: Features): Params;
+    createSmoother(initial?: Partial<Params>): { update(t: Params, amount?: number): Params; value(): Params };
+    draw(ctx: CanvasRenderingContext2D, cx: number, cy: number, r: number, p: Params, opts?: Record<string, unknown>): void;
+  };
+
+  const C = (window as unknown as { Cymatics: Engine }).Cymatics;
+  const box = document.querySelector<HTMLElement>('[data-voiceprint]');
+  const canvas = box?.querySelector('canvas');
+  const ctx = canvas?.getContext('2d');
+
+  if (C && box && canvas && ctx) {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const smoother = C.createSmoother({ petals: 9, n: 3, m: 7, detail: 14, energy: 0.6 });
+    const frames = demo.f0.length;
+    let feat: Required<Features> = { f0: 218, centroid: 1300, rms: 0.12 };
+    let phase = 0.4;
+    let last = 0;
+    let start = 0;
+    let raf = 0;
+    let visible = true;
+
+    const fit = () => {
+      const d = Math.min(2, window.devicePixelRatio || 1);
+      canvas.width = Math.round(box.clientWidth * d);
+      canvas.height = Math.round(box.clientWidth * d);
+    };
+
+    const paint = (p: Params) => {
+      const s = canvas.width;
+      ctx.clearRect(0, 0, s, s);
+      C.draw(ctx, s / 2, s / 2, s * 0.47 * (0.86 + 0.14 * p.energy), p, { phase, fieldRes: 200, rings: 12, softGlow: true });
+    };
+
+    const still = () => {
+      phase = 0.4;
+      paint(C.target({ f0: 218, centroid: 1300, rms: 0.17 }));
+    };
+
+    const frame = (now: number) => {
+      raf = 0;
+      if (!start) start = last = now;
+      const dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
+      last = now;
+      const i = Math.floor(((now - start) / 1000) * demo.fps) % frames;
+      const f0 = demo.f0[i];
+      const rms = demo.rms[i] / 1000;
+      let t: Params;
+      if (f0 && rms > 0.012) {
+        feat = { f0, centroid: demo.centroid[i], rms };
+        t = C.target(feat);
+      } else {
+        t = { ...smoother.value(), energy: C.target({ ...feat, rms }).energy };
+      }
+      const p = smoother.update(t, 1 - Math.pow(0.92, dt * 60));
+      phase += dt * (0.25 + p.energy * 0.9);
+      paint(p);
+      if (visible) raf = requestAnimationFrame(frame);
+    };
+
+    const run = () => {
+      if (reduce.matches) return still();
+      if (!raf && visible) {
+        last = performance.now();
+        raf = requestAnimationFrame(frame);
+      }
+    };
+
+    new ResizeObserver(() => {
+      fit();
+      if (reduce.matches) still();
+    }).observe(box);
+
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible) run();
+    }).observe(box);
+
+    reduce.addEventListener('change', () => {
+      cancelAnimationFrame(raf);
+      raf = 0;
+      run();
+    });
+  }
+</script>
+
+<style>
+  .voiceprint {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+  }
+
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+</style>
