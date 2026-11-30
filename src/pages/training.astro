@@ -1,0 +1,285 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+// The model stack, most personal layer first.
+const layers = [
+  { name: 'You', text: 'Your voice, your accent, and the words you use every day.', kind: 'you' },
+  { name: 'Your company', text: 'Product names, clients, and the acronyms everyone there uses.' },
+  { name: 'Your role', text: 'The language of the job, whether that’s code reviews or quarterly forecasts.' },
+  { name: 'Your industry', text: 'The terms that are common across your field.' },
+  { name: 'Open speech model', text: 'A small, fast, open-source foundation.', kind: 'base' },
+];
+---
+
+<Base
+  title="Training"
+  description="Dopple trains a speech model for each person, built on layers learned from their company, role and industry. Updates can only make it better."
+>
+  <PageHead
+    title="A model as unique as you."
+    lead="Most AI gives everyone the same model. Dopple trains one for each person, built on layers learned from your company, your role and your industry. It gets better as you use it, and an update can never make it worse."
+  />
+
+  <!-- The belief: why one shared model can't get your words right. -->
+  <section class="section">
+    <div class="wrap prose">
+      <h2>One model for everyone gets your words wrong.</h2>
+      <p class="lead">
+        General-purpose models are built to please millions of people at once. They’ve never heard your clients’ names,
+        your team’s acronyms, or the way your people actually sound.
+      </p>
+      <p>
+        A bigger model doesn’t fix that. A model trained on the right data does. That’s why Dopple starts from small,
+        open models and fine-tunes them until they fit the people using them.
+      </p>
+    </div>
+  </section>
+
+  <!-- How the model is put together. -->
+  <section class="section" aria-labelledby="layers">
+    <div class="wrap stack">
+      <div class="prose">
+        <h2 id="layers">Your model is built in layers.</h2>
+        <p>
+          Each layer is trained on the data that matters most for it: the words that are most relevant, and the ones a
+          generic model is most likely to mishear.
+        </p>
+        <p>
+          Your company, role and industry layers learn from the people around you, so your model knows your field from
+          day one. Your personal layer sits on top and learns only from you.
+        </p>
+      </div>
+      <ol class="layers" aria-label="Layers in a Dopple model, from most personal to the foundation">
+        {
+          layers.map((l) => (
+            <li class:list={[l.kind]}>
+              <h3>{l.name}</h3>
+              <p>{l.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- The plan: how training happens, in order. -->
+  <section class="section" aria-labelledby="how">
+    <div class="wrap">
+      <h2 id="how" class="plan-heading">How your team’s models get trained</h2>
+      <ol class="plan" role="list">
+        <li>
+          <span class="n" aria-hidden="true">1</span>
+          <h3>We learn what your company does</h3>
+          <p>When your company signs up, we look at what you do and the industry you’re in, and build a reading script around your terms.</p>
+        </li>
+        <li>
+          <span class="n" aria-hidden="true">2</span>
+          <h3>Everyone reads it once</h3>
+          <p>Each person reads the script aloud. It gives their model a head start on the words that matter most.</p>
+        </li>
+        <li>
+          <span class="n" aria-hidden="true">3</span>
+          <h3>It keeps learning as you work</h3>
+          <p>Fix a word the way you normally would and Dopple notices. You don’t fill in forms or run training sessions.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- What the approach means for the customer. -->
+  <section class="section" aria-labelledby="means">
+    <div class="wrap">
+      <h2 id="means" class="plan-heading">What that means for you</h2>
+      <ul class="proofs" role="list">
+        <li>
+          <h3>Updates can’t make it worse</h3>
+          <p>
+            Every retrain passes a check against your own speech. A new version only replaces yours if it scores better,
+            so your model gets better or stays the same. Never worse.
+          </p>
+        </li>
+        <li>
+          <h3>Other people’s mistakes stay theirs</h3>
+          <p>
+            One person’s bad corrections, odd microphone or deliberate nonsense can’t drag down anyone else’s model. Only
+            the highest-confidence examples ever reach the shared layers.
+          </p>
+        </li>
+        <li>
+          <h3>It doesn’t forget you</h3>
+          <p>
+            Your personal layer only has to fit one voice, one vocabulary and one accent. It never has to make room for
+            thousands of other people’s.
+          </p>
+        </li>
+        <li>
+          <h3>Less data, smaller model, better results</h3>
+          <p>
+            Training focuses on your terms and the words most easily confused with them, so Dopple needs far less data to
+            get them right.
+          </p>
+        </li>
+        <li>
+          <h3>Fast, because it’s local</h3>
+          <p>Your model runs on your Mac, so transcription doesn’t wait on the cloud.</p>
+        </li>
+        <li>
+          <h3>Correcting takes no effort</h3>
+          <p>
+            Fix text as you normally would, or mark a transcript right or wrong in your history. You’ll see the
+            corrections pay off, because the model is yours.
+          </p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand heading="Get a model that’s yours.">
+    <p>Not your model, not your AI. Request a demo to see how Dopple trains one for your team.</p>
+  </CtaBand>
+</Base>
+
+<style>
+  /* Layers */
+  .stack {
+    display: grid;
+    gap: 3rem 5rem;
+  }
+
+  .layers {
+    display: grid;
+    gap: 0.5rem;
+    max-width: 34rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .layers li {
+    display: grid;
+    gap: 0.15rem 1.5rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    background: var(--paper);
+  }
+
+  .layers h3 {
+    font-size: var(--step-0);
+  }
+
+  .layers p {
+    color: var(--ink-2);
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .layers .you {
+    position: relative;
+    padding-left: 1.6rem;
+    border-color: var(--graphite);
+    background: var(--graphite);
+    color: var(--on-dark);
+  }
+
+  .layers .you::before {
+    content: '';
+    position: absolute;
+    left: 0.75rem;
+    top: 1.05rem;
+    bottom: 1.05rem;
+    width: 0.22rem;
+    border-radius: 2px;
+    background: var(--signal);
+  }
+
+  .layers .you p {
+    color: var(--on-dark-2);
+  }
+
+  .layers .base {
+    border-style: dashed;
+    background: transparent;
+  }
+
+  @media (min-width: 640px) {
+    .layers li {
+      grid-template-columns: 10rem 1fr;
+      align-items: baseline;
+    }
+  }
+
+  @media (min-width: 960px) {
+    .stack {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 34rem);
+      align-items: start;
+    }
+  }
+
+  /* Plan */
+  .plan-heading {
+    max-width: 18em;
+  }
+
+  .plan {
+    display: grid;
+    gap: 2.5rem 3rem;
+    margin-top: 3rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .plan .n {
+    display: block;
+    margin-bottom: 0.6rem;
+    color: var(--signal-ink);
+    font-size: clamp(3rem, 2rem + 3vw, 4.5rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+
+  .plan p {
+    margin-top: 0.45rem;
+    max-width: 22rem;
+    color: var(--ink-2);
+  }
+
+  @media (min-width: 820px) {
+    .plan {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  /* Proofs */
+  .proofs {
+    display: grid;
+    gap: 2.25rem 3rem;
+    margin-top: 3rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .proofs li {
+    padding-top: 1rem;
+    border-top: 2px solid var(--ink);
+  }
+
+  .proofs p {
+    margin-top: 0.4rem;
+    color: var(--ink-2);
+  }
+
+  @media (min-width: 720px) {
+    .proofs {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1040px) {
+    .proofs {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>
