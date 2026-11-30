@@ -1,0 +1,255 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import CtaBand from '../components/CtaBand.astro';
+import LayerStack from '../components/LayerStack.astro';
+import UpdateCheck from '../components/UpdateCheck.astro';
+import Shot from '../components/Shot.astro';
+
+// Only confirmed facts go in this table. Add rows as the founder confirms them.
+const answers = [
+  { q: 'Where does transcription run?', a: 'On each person’s Mac.' },
+  { q: 'What is each model built on?', a: 'A small open-source speech model, fine-tuned by Dopple.' },
+  { q: 'What shapes each person’s personal layer?', a: 'Their own recordings and corrections.' },
+  { q: 'Can an update make it worse?', a: 'A new version only replaces the current one if it scores better on that person’s speech.' },
+  { q: 'What do staff have to do?', a: 'Read one short script, then fix words as usual.' },
+  { q: 'What does it run on?', a: 'Mac today.' },
+  { q: 'How do you measure accuracy?', a: 'Zero edit rate: the share of what people say that needs no edits at all.' },
+];
+---
+
+<Base
+  title="Your model"
+  description="Dopple fine-tunes a small open-source speech model for each person. Their personal layer learns only from them, and a new version only replaces it if it scores better on their own speech."
+>
+  <PageHead
+    title="Not your model, not your AI."
+    lead="Your personal layer learns only from you. Dopple fine-tunes a small open-source speech model for each person, from the script they read and the fixes they make."
+  />
+
+  <!-- Why one shared model isn't enough. -->
+  <section class="section">
+    <div class="wrap prose">
+      <h2>One model for everyone gets your words wrong.</h2>
+      <p class="lead">
+        General-purpose models are built to please millions of people at once. They’ve never heard your clients’ names,
+        your team’s acronyms, or the way your people actually sound.
+      </p>
+      <p>A bigger model doesn’t fix that. A model trained on the right data does.</p>
+    </div>
+  </section>
+
+  <!-- How a model is built: live today vs in development. -->
+  <section class="section" aria-labelledby="layers">
+    <div class="wrap stack">
+      <div class="prose">
+        <h2 id="layers">How your model is built</h2>
+        <h3>Live today</h3>
+        <ul class="ticks" role="list">
+          <li><strong>A personal layer for each person,</strong> trained on their own recordings and corrections.</li>
+          <li><strong>The update check.</strong> A new version only replaces theirs if it scores better on their own speech.</li>
+          <li><strong>Learning from ordinary fixes.</strong> Correct a word once and Dopple adds it to their vocabulary.</li>
+          <li><strong>One short reading script</strong> to give each model a head start.</li>
+          <li><strong>Word lists</strong> for a client, a launch or a project.</li>
+          <li><strong>Transcription on the Mac.</strong> Each person’s speech is transcribed on their own computer.</li>
+        </ul>
+        <h3>In development</h3>
+        <p>
+          A company layer that learns the names and terms shared across your company, so new people start out knowing
+          them. No dates yet.
+        </p>
+      </div>
+      <LayerStack />
+    </div>
+  </section>
+
+  <!-- The update check. -->
+  <section class="section" aria-labelledby="check">
+    <div class="wrap">
+      <h2 id="check" class="narrow">Updates are checked before anyone gets them.</h2>
+      <p class="intro">
+        Every retrain is tested against the person it’s for. If it doesn’t do better on their own speech, it doesn’t reach
+        them.
+      </p>
+      <div class="gate-wrap"><UpdateCheck /></div>
+    </div>
+  </section>
+
+  <!-- Where the effort actually goes. -->
+  <section class="section" aria-labelledby="effort">
+    <div class="wrap pair">
+      <div class="prose">
+        <h2 id="effort">What people actually do</h2>
+        <p>
+          Each person reads one short passage aloud in the Trainer, which gives their model a head start. After that, they
+          fix words as they normally would.
+        </p>
+        <p>
+          In the Transcriptions tab they can also mark anything right or wrong. Once there are enough reviewed
+          transcriptions, a new version of their model can be trained, and it only replaces the current one if it scores
+          better.
+        </p>
+      </div>
+      <div class="shots">
+        <Shot
+          name="transcriptions"
+          alt="The Transcriptions tab in the Dopple app: recent dictations with when, where (Slack, VS Code, Mail, Terminal) and the text, some marked correct or incorrect, with Correct, Edit, Save, Play and Refresh buttons."
+          caption="Transcriptions: everything you’ve dictated, where you dictated it, and whether it came back right."
+        />
+        <Shot
+          name="trainer"
+          alt="The Trainer tab in the Dopple app: short passages to read aloud, recording controls, a checklist of reviewed transcriptions, and a Train Model button."
+          caption="Trainer: read a short passage, and train a new version once enough transcriptions are reviewed."
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Questions buyers should ask, with confirmed answers only. -->
+  <section class="section" id="what-runs-where" aria-labelledby="questions">
+    <div class="wrap">
+      <h2 id="questions" class="narrow">Questions to ask any voice AI before you roll it out</h2>
+      <p class="intro">Here are our answers. We only list what we can stand behind today.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Question</th><th scope="col">Dopple’s answer</th></tr>
+          </thead>
+          <tbody>
+            {
+              answers.map((r) => (
+                <tr>
+                  <th scope="row">{r.q}</th>
+                  <td>{r.a}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="after">Anything else? Bring your security questions to the demo.</p>
+    </div>
+  </section>
+
+  <CtaBand heading="See how Dopple trains a model for your team.">
+    <p>Request a demo, and bring the words your current tools get wrong.</p>
+  </CtaBand>
+</Base>
+
+<style>
+  .narrow {
+    max-width: 18em;
+  }
+
+  .intro {
+    max-width: var(--measure);
+    margin-top: 1rem;
+    font-size: var(--step-1);
+    line-height: 1.5;
+  }
+
+  .stack,
+  .pair {
+    display: grid;
+    gap: 3rem 5rem;
+    align-items: start;
+  }
+
+  @media (min-width: 960px) {
+    .stack {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 36rem);
+    }
+    .pair {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    }
+  }
+
+  .stack h3 {
+    font-size: var(--step-1);
+  }
+
+  .ticks {
+    padding: 0;
+    list-style: none;
+  }
+
+  .ticks li {
+    position: relative;
+    padding-left: 1.9rem;
+  }
+
+  .ticks li + li {
+    margin-top: 0.6rem;
+  }
+
+  .ticks li::before {
+    content: '';
+    position: absolute;
+    left: 0.1rem;
+    top: 0.45em;
+    width: 0.95rem;
+    height: 0.5rem;
+    border-left: 3px solid var(--signal-ink);
+    border-bottom: 3px solid var(--signal-ink);
+    transform: rotate(-45deg);
+  }
+
+  .gate-wrap {
+    margin-top: 2.5rem;
+  }
+
+  .shots {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .table-wrap {
+    max-width: 58rem;
+    margin-top: 2rem;
+    overflow-x: auto;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    background: var(--paper);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  thead th {
+    padding: 0.9rem 1.2rem;
+    border-bottom: 2px solid var(--ink);
+    color: var(--ink-2);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    text-align: left;
+  }
+
+  tbody th,
+  tbody td {
+    padding: 1rem 1.2rem;
+    border-bottom: 1px solid var(--rule);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  tbody tr:last-child th,
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  tbody th {
+    width: 42%;
+    font-weight: 700;
+  }
+
+  .after {
+    margin-top: 1.5rem;
+    font-weight: 700;
+  }
+
+  #what-runs-where {
+    scroll-margin-top: 1rem;
+  }
+</style>

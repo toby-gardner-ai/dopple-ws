@@ -1,0 +1,108 @@
+---
+// The update check, as a flow: new version → tested on the person's own
+// speech → better? → replaces theirs / they keep theirs.
+---
+
+<figure class="gate">
+  <ol class="steps" role="list">
+    <li>A new version of someone’s model is trained</li>
+    <li>It’s tested on that person’s own speech</li>
+    <li class="q">Does it score better than the model they have?</li>
+  </ol>
+  <div class="outcomes">
+    <p class="yes"><strong>Yes:</strong> it replaces their current model.</p>
+    <p class="no"><strong>No:</strong> they keep the model they have.</p>
+  </div>
+  <figcaption class="sr-only">How Dopple updates a person’s model: a new version only replaces the current one if it scores better on that person’s own speech.</figcaption>
+</figure>
+
+<style>
+  .gate {
+    display: grid;
+    gap: 0.9rem;
+    max-width: 64rem;
+  }
+
+  .steps {
+    display: grid;
+    gap: 0.9rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .steps li,
+  .outcomes p {
+    position: relative;
+    padding: 0.85rem 1rem;
+    border-radius: 10px;
+    line-height: 1.35;
+  }
+
+  .steps li {
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    font-weight: 600;
+  }
+
+  .steps li.q {
+    border-color: var(--graphite);
+    background: var(--graphite);
+    color: var(--on-dark);
+  }
+
+  /* vertical connectors (narrow screens) */
+  .steps li + li::before,
+  .outcomes::before {
+    content: '';
+    position: absolute;
+    left: 1.5rem;
+    top: calc(-0.9rem - 1px);
+    width: 2px;
+    height: 0.9rem;
+    background: var(--ink-2);
+  }
+
+  .outcomes {
+    position: relative;
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .yes {
+    border: 2px solid var(--signal-ink);
+    background: #d9f2ef;
+  }
+
+  .no {
+    border: 1px dashed var(--ink-2);
+  }
+
+  @media (min-width: 860px) {
+    .gate {
+      grid-template-columns: 3fr 1.15fr;
+      gap: 1.6rem;
+      align-items: center;
+    }
+    .steps {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.6rem;
+      align-items: stretch;
+    }
+    .steps li {
+      display: flex;
+      align-items: center;
+    }
+    .steps li + li::before {
+      left: calc(-1.6rem - 1px);
+      top: 50%;
+      width: 1.6rem;
+      height: 2px;
+    }
+    .outcomes::before {
+      left: calc(-1.6rem - 1px);
+      top: 50%;
+      width: 1.6rem;
+      height: 2px;
+    }
+  }
+</style>

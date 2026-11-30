@@ -2,58 +2,85 @@
 import Base from '../layouts/Base.astro';
 import HeroEdit from '../components/HeroEdit.astro';
 import DictationExample from '../components/DictationExample.astro';
-import BoardroomExample from '../components/BoardroomExample.astro';
+import UpdateCheck from '../components/UpdateCheck.astro';
+import Shot from '../components/Shot.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { SITE } from '../config';
 ---
 
 <Base>
-  <!-- Hero: what we offer, why it matters, what to do next. -->
+  <!-- Hero: who it's for, what it is, why it's safe, what to do next. -->
   <section class="dark hero">
-    <div class="wrap">
-      <HeroEdit />
-      <p class="lead hero-lead">
-        Typing slows your team down, and most voice tools just hand them a mess to clean up. Dopple trains speech models
-        on your company’s own words, so what people say comes back right the first time.
-      </p>
-      <div class="actions">
-        <a class="button" href={SITE.cta.href}>{SITE.cta.label}</a>
-        <a class="text-link" href="#how">See how it works</a>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">For companies rolling out AI</p>
+        <h1>Voice AI that learns your company’s words.</h1>
+        <p class="lead hero-lead">
+          Speech models trained for each of your people, on your company’s words. Transcription runs on their Mac, and an
+          update only replaces their model if it scores better on their own speech.
+        </p>
+        <div class="actions">
+          <a class="button" href={SITE.cta.href}>{SITE.cta.label}</a>
+          <a class="text-link" href="/your-model/#what-runs-where">See what runs where</a>
+        </div>
       </div>
+      <HeroEdit />
     </div>
   </section>
 
-  <!-- The problem: start from what the visitor is already trying to get done. -->
+  <!-- The problem: the buyer's project, and what goes wrong. -->
   <section class="section" aria-labelledby="problem">
     <div class="wrap prose">
-      <h2 id="problem">Your team thinks faster than it types.</h2>
+      <h2 id="problem">Mistakes don’t stay in the notes anymore.</h2>
       <p class="lead">
-        Status updates, tickets, follow-up emails, code. Nearly everything your people make goes through a keyboard, and
-        the keyboard is the slowest part of the job.
+        You’re rolling out AI to your staff. And as notes flow straight into other tools, nobody is left to catch the
+        mistakes. A wrong name or a misplaced action item just travels, with your name on it.
       </p>
       <p>
-        Voice should fix that. But most voice tools hand back a raw transcript: the ums, the false starts, your product
-        names spelled three different ways. The time you saved by talking, you spend fixing.
+        Voice should make your people faster. But most voice tools hand back a raw transcript: the ums, the false starts,
+        your product names spelled three different ways. People spend the time they saved fixing it, and soon they stop
+        using it.
       </p>
-      <p>
-        Meetings are worse. The notes feed the summary, the summary feeds the follow-up, and more and more of it goes
-        straight into other tools before anyone reads it. A wrong name or a misplaced action item just travels, with your
-        name on it.
-      </p>
-      <p class="belief">
-        Nobody should have to proofread their own voice. And your company’s words shouldn’t be training someone else’s
-        model.
-      </p>
+      <p>And every time the model behind a tool changes, you’re left hoping it didn’t get worse.</p>
     </div>
   </section>
 
-  <!-- The guide: why Dopple can be trusted with it. -->
+  <!-- The agreement: what removes the risk. -->
+  <section class="section" aria-labelledby="bet">
+    <div class="wrap">
+      <h2 id="bet" class="narrow">Rolling out AI shouldn’t be a bet.</h2>
+      <ul class="promises" role="list">
+        <li>
+          <h3>Updates are checked first</h3>
+          <p>A new version only replaces someone’s model if it scores better on their own speech.</p>
+        </li>
+        <li>
+          <h3>One person’s mistakes stay theirs</h3>
+          <p>Each personal layer learns only from its owner.</p>
+        </li>
+        <li>
+          <h3>Transcription runs on the Mac</h3>
+          <p>Each person’s speech is transcribed on their own computer.</p>
+        </li>
+        <li>
+          <h3>Light on effort</h3>
+          <p>Read one short script, then fix words as you normally would.</p>
+        </li>
+      </ul>
+      <div class="gate-wrap">
+        <UpdateCheck />
+      </div>
+      <p class="more"><a class="text-link" href="/your-model/#what-runs-where">See what runs where</a></p>
+    </div>
+  </section>
+
+  <!-- The standard: how to judge us, and any other tool. -->
   <section class="section" aria-labelledby="metric">
     <div class="wrap guide">
-      <blockquote class="quote">
-        <p>“The whole reason to talk instead of type is to stay inside your own train of thought.”</p>
-      </blockquote>
       <div class="prose">
+        <blockquote class="quote">
+          <p>“The whole reason to talk instead of type is to stay inside your own train of thought.”</p>
+        </blockquote>
         <h2 id="metric">We keep score with one unforgiving number.</h2>
         <p>
           We call it zero edit rate: the share of everything you say that comes back right the first time and needs
@@ -64,27 +91,22 @@ import { SITE } from '../config';
           colleagues’ surnames or how your people sound. So we train models that do.
         </p>
       </div>
-      <ul class="proofs" role="list">
-        <li>
-          <h3>A model built for your company</h3>
-          <p>Trained on how your people actually talk: their names, their terms, their accents.</p>
-        </li>
-        <li>
-          <h3>Updates that only make it better</h3>
-          <p>A new version only replaces your current model if it scores better on your own speech.</p>
-        </li>
-        <li>
-          <h3>It learns from fixes you already make</h3>
-          <p>Correct a word once and Dopple adds it to your vocabulary. No forms, no training sessions.</p>
-        </li>
-      </ul>
+      <aside class="test" aria-labelledby="test">
+        <h3 id="test">How to test any voice tool before you roll it out</h3>
+        <ol>
+          <li>List the names and terms your current tools get wrong.</li>
+          <li>Have a few people dictate real work with them.</li>
+          <li>Count what comes back untouched. That’s zero edit rate.</li>
+        </ol>
+        <p>Hold us to it too.</p>
+      </aside>
     </div>
   </section>
 
   <!-- The plan: three real steps, in order. -->
   <section class="section" id="how" aria-labelledby="plan">
     <div class="wrap">
-      <h2 id="plan" class="plan-heading">Getting your team talking takes three steps.</h2>
+      <h2 id="plan" class="narrow">Getting your team talking takes three steps.</h2>
       <ol class="plan" role="list">
         <li>
           <span class="n" aria-hidden="true">1</span>
@@ -93,28 +115,37 @@ import { SITE } from '../config';
         </li>
         <li>
           <span class="n" aria-hidden="true">2</span>
-          <h3>Train your model</h3>
-          <p>
-            Each person reads a short script, so Dopple starts out knowing your names, terms and accents.
-            <a href="/training/">How training works</a>
-          </p>
+          <h3>Read one short script</h3>
+          <p>Each person reads it once, which gives their model a head start.</p>
         </li>
         <li>
           <span class="n" aria-hidden="true">3</span>
           <h3>Talk instead of type</h3>
-          <p>Dictate into any app, let Boardroom take the meeting notes, and watch the edits disappear.</p>
+          <p>Dictate into any app and fix words as you normally would. Dopple confirms each word it learns.</p>
         </li>
       </ol>
+      <div class="plan-shots">
+        <Shot
+          name="trainer-step"
+          alt="The Trainer tab in the Dopple app: a list of short passages to read aloud, with Record, Pause, Play and Transcribe buttons."
+          caption="Step 2: the Trainer tab. Each person reads a short passage aloud."
+        />
+        <Shot
+          name="bubble"
+          alt="A message being written in another app, with a small Dopple bubble reading: Halvorsen — updated!"
+          caption="Step 3: fix a word once, and Dopple confirms it learned it."
+        />
+      </div>
       <div class="actions plan-actions">
         <a class="button" href={SITE.cta.href}>{SITE.cta.label}</a>
       </div>
     </div>
   </section>
 
-  <!-- The products. -->
+  <!-- The products, as proof. -->
   <section class="section" aria-labelledby="products">
     <div class="wrap">
-      <h2 id="products" class="products-heading">Two products. One model that knows how your company talks.</h2>
+      <h2 id="products" class="narrow">Two products, built on models trained for each of your people.</h2>
       <div class="products">
         <article>
           <h3>Dictation</h3>
@@ -130,12 +161,22 @@ import { SITE } from '../config';
           <h3>Boardroom</h3>
           <p class="tagline">What you say to everyone else.</p>
           <p>
-            Boardroom takes your meeting notes. It gets the words and the speakers right, then pulls out what mattered:
-            decisions, key dates, next steps and who owes what.
+            A live transcript of your calls with names on the speakers, and reminders from your own notes when someone asks
+            a question.
           </p>
-          <BoardroomExample />
+          <Shot
+            name="live-panel"
+            alt="Dopple's Live Dialogue panel during a call: messages from Priya and Marcus with timestamps, and a reminder from the user's own notes."
+          />
           <p><a class="text-link" href="/boardroom/">How Boardroom works</a></p>
         </article>
+      </div>
+      <div class="fits">
+        <h3>Fits the AI you already have</h3>
+        <p>
+          Dopple works in any text field: email, Slack, your CRM, a terminal, or the chat box of the AI assistant your team
+          already uses.
+        </p>
       </div>
     </div>
   </section>
@@ -143,100 +184,171 @@ import { SITE } from '../config';
   <!-- Who it's for, and who it isn't. -->
   <section class="section" aria-labelledby="fit">
     <div class="wrap prose">
-      <h2 id="fit">Built for teams like these.</h2>
+      <h2 id="fit">Who it’s for</h2>
+      <p class="lead">For companies rolling out AI who want their people’s words handled by models trained for them:</p>
       <ul class="fit" role="list">
-        <li>Engineering teams who want to code by voice and stay in flow.</li>
-        <li>People who live in back-to-back meetings and act on the notes.</li>
-        <li>Companies that want AI at work without sending their staff’s words to a big lab.</li>
+        <li>Engineering teams who’d rather talk than type.</li>
+        <li>People whose meeting notes feed other tools.</li>
+        <li>Teams on Macs.</li>
       </ul>
       <p class="muted">
-        It’s probably not for you if your team is happy typing, or you’d rather one model served everyone.
+        Probably not for you if your team is happy typing, you’d rather one model served everyone, or you need more than
+        Mac today.
       </p>
     </div>
   </section>
 
-  <CtaBand heading="Come down the rabbit hole.">
-    <p>
-      Picture your office a few months from now. Engineers quietly coding by voice. Meeting notes nobody has to check. A
-      model that’s yours, and gets sharper the more your team uses it.
-    </p>
-    <p class="stakes">Or keep typing.</p>
+  <CtaBand heading="Your team is going to talk to its computers. Decide whose model is listening.">
+    <p>Tell us the names and acronyms your tools always get wrong.</p>
+    <p class="stakes">Or keep fixing transcripts.</p>
   </CtaBand>
 </Base>
 
 <style>
+  /* Hero */
   .hero {
-    padding-block: clamp(3rem, 2rem + 6vw, 7rem) clamp(4rem, 3rem + 6vw, 7.5rem);
+    padding-block: clamp(2.5rem, 1.5rem + 5vw, 6rem) clamp(4rem, 3rem + 5vw, 7rem);
+  }
+
+  .hero-grid {
+    display: grid;
+    gap: 3rem 4rem;
+    align-items: center;
+  }
+
+  .eyebrow {
+    color: var(--signal);
+    font-weight: 700;
+  }
+
+  .hero h1 {
+    max-width: 13em;
+    margin-top: 0.9rem;
+    font-size: clamp(2.4rem, 1.1rem + 4.4vw, 4.4rem);
+    font-weight: 800;
+    line-height: 1.03;
+    letter-spacing: -0.03em;
   }
 
   .hero-lead {
-    max-width: 35rem;
-    margin-top: 2rem;
+    max-width: 34rem;
+    margin-top: 1.5rem;
     color: var(--on-dark-2);
   }
 
   .hero .actions {
-    margin-top: 2.25rem;
+    margin-top: 2rem;
   }
 
-  .belief {
-    padding-left: 1.1rem;
-    border-left: 4px solid var(--signal-ink);
-    font-size: var(--step-1);
-    font-weight: 700;
-    line-height: 1.45;
+  @media (min-width: 1040px) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    }
   }
 
-  /* Guide */
-  .guide {
-    display: grid;
-    gap: 2.5rem 4rem;
+  .narrow {
+    max-width: 18em;
   }
 
-  .quote p {
-    max-width: 22em;
-    font-size: clamp(1.6rem, 1.1rem + 2vw, 2.5rem);
-    font-weight: 300;
-    line-height: 1.25;
-    letter-spacing: -0.015em;
-    text-wrap: balance;
-  }
-
-  .proofs {
+  /* Promises */
+  .promises {
     display: grid;
     gap: 2rem 3rem;
+    margin-top: 2.5rem;
     padding: 0;
     list-style: none;
   }
 
-  .proofs li {
+  .promises li {
     padding-top: 1rem;
     border-top: 2px solid var(--ink);
   }
 
-  .proofs p {
+  .promises p {
     margin-top: 0.4rem;
     color: var(--ink-2);
   }
 
-  @media (min-width: 900px) {
-    .guide {
-      grid-template-columns: 1fr 1fr;
-      align-items: start;
+  @media (min-width: 720px) {
+    .promises {
+      grid-template-columns: repeat(2, 1fr);
     }
-    .proofs {
-      grid-column: 1 / -1;
-      grid-template-columns: repeat(3, 1fr);
-      margin-top: 1rem;
+  }
+
+  @media (min-width: 1100px) {
+    .promises {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .gate-wrap {
+    margin-top: 3rem;
+  }
+
+  .more {
+    margin-top: 1.75rem;
+  }
+
+  /* Zero edit rate + test */
+  .guide {
+    display: grid;
+    gap: 3rem 5rem;
+    align-items: start;
+  }
+
+  .quote p {
+    max-width: 20em;
+    font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.2rem);
+    font-weight: 300;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+  }
+
+  .guide .prose > .quote + h2 {
+    margin-top: 2.2rem;
+  }
+
+  .test {
+    max-width: 30rem;
+    padding: 1.5rem 1.6rem 1.6rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    background: var(--paper);
+  }
+
+  .test h3 {
+    font-size: var(--step-1);
+  }
+
+  .test ol {
+    margin: 1rem 0 0;
+    padding-left: 1.3rem;
+  }
+
+  .test li + li {
+    margin-top: 0.5rem;
+  }
+
+  .test li::marker {
+    color: var(--signal-ink);
+    font-weight: 800;
+  }
+
+  .test p {
+    margin-top: 1rem;
+    font-weight: 700;
+  }
+
+  @media (min-width: 960px) {
+    .guide {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    }
+    .test {
+      margin-top: 0.5rem;
     }
   }
 
   /* Plan */
-  .plan-heading,
-  .products-heading {
-    max-width: 18em;
-  }
-
   .plan {
     display: grid;
     gap: 2.5rem 3rem;
@@ -261,6 +373,13 @@ import { SITE } from '../config';
     color: var(--ink-2);
   }
 
+  .plan-shots {
+    display: grid;
+    gap: 2.5rem 3rem;
+    margin-top: 3rem;
+    align-items: start;
+  }
+
   .plan-actions {
     margin-top: 3rem;
   }
@@ -271,10 +390,16 @@ import { SITE } from '../config';
     }
   }
 
+  @media (min-width: 960px) {
+    .plan-shots {
+      grid-template-columns: 1.2fr 1fr;
+    }
+  }
+
   /* Products */
   .products {
     display: grid;
-    gap: 4rem 4rem;
+    gap: 4rem;
     margin-top: 3rem;
   }
 
@@ -306,6 +431,21 @@ import { SITE } from '../config';
     }
   }
 
+  .fits {
+    max-width: var(--measure);
+    margin-top: 4rem;
+    padding-left: 1.1rem;
+    border-left: 4px solid var(--signal-ink);
+  }
+
+  .fits h3 {
+    font-size: var(--step-1);
+  }
+
+  .fits p {
+    margin-top: 0.4rem;
+  }
+
   /* Fit */
   .fit {
     padding: 0;
@@ -321,7 +461,7 @@ import { SITE } from '../config';
   }
 
   .fit li + li {
-    margin-top: 1rem;
+    margin-top: 0.8rem;
   }
 
   .fit li::before {

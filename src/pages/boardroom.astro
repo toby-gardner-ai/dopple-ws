@@ -1,69 +1,72 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
-import BoardroomExample from '../components/BoardroomExample.astro';
+import Shot from '../components/Shot.astro';
 import CtaBand from '../components/CtaBand.astro';
 ---
 
 <Base
   title="Boardroom"
-  description="Dopple Boardroom takes your meeting notes. It gets the words and the speakers right, then pulls out decisions, key dates, next steps and who owes what."
+  description="Dopple Boardroom gives you a live transcript of your calls with names on the speakers, and reminders from your own notes when someone asks a question."
 >
   <PageHead
-    title="Actions speak louder than words."
-    lead="Nobody reads meeting transcripts. Everyone acts on them. Boardroom gets the words and the speakers right, then pulls out what mattered."
+    title="Meeting notes that know who said what."
+    lead="Boardroom gives you a live transcript of your calls with names on the speakers, and reminders from your own notes when someone asks a question."
   />
 
   <section class="section">
     <div class="wrap features">
       <div class="prose">
-        <h2>The mistakes that look fine are the ones that hurt</h2>
+        <h2>Your AI is only as good as the notes you feed it.</h2>
         <p>
           You’ve learned to give meeting notes a quick once-over before trusting them, because sometimes a name is wrong
-          or an action item lands on the wrong person. But skimming only catches the obvious mistakes. The ones that look
-          fine survive, and turn up later, often in front of someone else.
+          or a line lands on the wrong person. But skimming only catches the obvious mistakes. The ones that look fine
+          survive, and turn up later, often in front of someone else.
         </p>
         <p>
           More and more, nobody reads the notes at all. They flow straight into the tools that draft the follow-up and
           update the CRM. When software does that work, an error just travels, and it arrives somewhere with your name on
-          it.
+          it. That’s why Boardroom starts with getting the words and the speakers right.
         </p>
 
-        <h2>It walks in with context</h2>
+        <h2>Names on the speakers</h2>
         <p>
-          For notes to be right, the accuracy has to be there before they reach you. Boardroom carries the personal
-          dictionary you’ve built in Dictation, so your acronyms, product names and spellings follow you into meetings.
-          It draws on the apps you connect, like your calendar, so names come from the invite and each line sits with
-          the person who said it.
+          Record a call and get a live transcript that marks who said what. Voice profiles put names on the speakers
+          you’ve set up, so each line sits with the person who said it.
         </p>
       </div>
-      <div class="aside"><BoardroomExample /></div>
+      <div class="aside">
+        <Shot
+          name="live-panel"
+          alt="Dopple's Live Dialogue panel during a call: messages from Priya and Marcus with timestamps, and a reminder from the user's own notes."
+          caption="The live panel stays on top of your video call. The blue box is a reminder from your own notes."
+          eager
+        />
+      </div>
       <div class="prose">
-        <h2>Live during the meeting, sharper after it</h2>
+        <h2>It stays on top of your call</h2>
         <p>
-          You get a live transcript that keeps up while people talk. When the meeting ends, Boardroom re-reads the whole
-          recording with full context, so the final transcript, and everything built on it, comes out sharper.
+          During a live call, a floating panel stays above your video call and shows the conversation as it happens. You
+          can pay attention to the person instead of taking notes.
         </p>
 
-        <h2>What you get afterwards</h2>
-        <ul>
-          <li>A summary, organised by topic</li>
-          <li>The decisions that were made</li>
-          <li>Key dates and next steps</li>
-          <li>Who owes what</li>
-        </ul>
-        <p>Ask for a follow-up email or a recap, and Boardroom already has what it needs.</p>
-
-        <h2>Find the decision when you need it</h2>
+        <h2>Reminders from your own notes</h2>
         <p>
-          A project rarely fits inside one meeting. Ask Boardroom about past meetings, like what you’ve learned from last
-          month’s customer calls, and it answers with links back to the moment each point came from.
+          Point Boardroom at your notes. When someone asks a question, the panel shows a short reminder from your own
+          material. It doesn’t write your answers. It gives you a nudge so the right fact comes back to you, which helps in
+          sales calls, client reviews, interviews and Q&amp;A.
+        </p>
+
+        <h2>A record of who said what</h2>
+        <p>
+          Afterwards you have a record of who said what, for follow-ups, handovers and anyone who missed the call. As
+          each person’s model learns their words, the transcripts get better too.
         </p>
       </div>
     </div>
   </section>
 
-  <CtaBand heading="Notes you don’t have to check.">
+  <CtaBand heading="Know who said what.">
     <p>Request a demo and see Boardroom working for yourself.</p>
   </CtaBand>
 </Base>
@@ -80,16 +83,10 @@ import CtaBand from '../components/CtaBand.astro';
     letter-spacing: -0.015em;
   }
 
-  .features ul {
-    padding-left: 1.2rem;
-  }
-
-  .features li + li {
-    margin-top: 0.3rem;
-  }
-
-  .features li::marker {
-    color: var(--signal-ink);
+  .features > .prose:first-child > h2:first-child {
+    font-size: var(--step-3);
+    font-weight: 760;
+    letter-spacing: -0.02em;
   }
 
   .aside {

@@ -1,8 +1,8 @@
 ---
-// The home page headline. On load it plays once: a messy spoken sentence
-// appears word by word, the filler gets struck out, and what's left settles
-// into the clean headline. Without JavaScript, or with reduced motion,
-// visitors see the clean headline straight away.
+// The live demo beside the home page headline. On load it plays once: a messy
+// spoken sentence appears word by word, the filler gets struck out, and what's
+// left settles into clean text. Without JavaScript, or with reduced motion,
+// visitors see the clean sentence straight away.
 
 type Token = { s: string; w?: string; cut?: boolean; brk?: boolean; pause?: boolean };
 
@@ -29,8 +29,9 @@ const final = 'Say what you mean. Dopple writes what you meant.';
 ---
 
 <div class="hero-edit" data-hero-edit>
-  <h1>
-    <span class="sr-only">{final}</span>
+  <p class="label">What you say, and what Dopple writes</p>
+  <p class="demo-text">
+    <span class="sr-only">Example: you say “So, um, you just say what you mean, and — and Dopple, like, writes what you meant.” Dopple writes “{final}”</span>
     <span class="edit" aria-hidden="true">
       {
         tokens.map((t) => (
@@ -50,7 +51,7 @@ const final = 'Say what you mean. Dopple writes what you meant.';
         ))
       }
     </span>
-  </h1>
+  </p>
   <script is:inline>
     // Hide the clean headline before first paint so the animation can write it.
     (function () {
@@ -160,18 +161,32 @@ const final = 'Say what you mean. Dopple writes what you meant.';
 </script>
 
 <style>
-  .hero-edit h1 {
-    font-size: clamp(2.05rem, 0.9rem + 5.6vw, 4.75rem);
+  .hero-edit {
+    padding: clamp(1.4rem, 1rem + 1.5vw, 2rem);
+    border: 1px solid var(--graphite-line);
+    border-radius: 18px;
+    background: var(--graphite-2);
+  }
+
+  .label {
+    margin-bottom: 1rem;
+    color: var(--on-dark-2);
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  .demo-text {
+    font-size: clamp(1.6rem, 1.1rem + 1.7vw, 2.5rem);
     font-weight: 800;
-    line-height: 1.04;
-    letter-spacing: -0.03em;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
   }
 
   .edit {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    max-width: 16em;
+    max-width: 15em;
     overflow: hidden;
     padding-bottom: 0.08em;
   }

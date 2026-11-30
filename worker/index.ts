@@ -95,7 +95,7 @@ async function handleDemo(request: Request, env: Env): Promise<Response> {
         email,
         company,
         field(form, 'team_size', 40) || null,
-        INTERESTS.has(interest) ? interest : 'both',
+        INTERESTS.has(interest) ? interest : null,
         field(form, 'tricky_words', 2000) || null,
         country,
       )
