@@ -43,7 +43,7 @@ The site is static except for two form handlers in `worker/index.ts`:
 - `POST /api/demo` saves demo requests to the `demo_requests` table.
 - `POST /api/updates` saves footer sign-ups to the `subscribers` table.
 
-Both tables live in a D1 database called `dopple-leads`. Wrangler creates it on the first deploy, and the Worker creates the tables on the first submission. To read submissions, go to the Cloudflare dashboard → **Storage & databases → D1 → dopple-leads → Console** and run:
+Both tables live in a D1 database called `dopple-leads` (its ID is in `wrangler.jsonc`). The Worker creates the tables on the first submission. Pull request previews write to the same database, so you may see test entries there. To read submissions, go to the Cloudflare dashboard → **Storage & databases → D1 → dopple-leads → Console** and run:
 
 ```sql
 SELECT * FROM demo_requests ORDER BY created_at DESC;
@@ -61,8 +61,6 @@ One-time setup, about two minutes:
 5. Select **Deploy**.
 
 After that, every push to `main` deploys automatically, and pushes to other branches get their own preview URL. The site lives at https://dopple-ws.yukipukibear.workers.dev.
-
-If the first build fails on the database step, create a D1 database named `dopple-leads` in the dashboard, add its ID to `wrangler.jsonc` as `"database_id"`, and push again.
 
 ### Making changes
 
