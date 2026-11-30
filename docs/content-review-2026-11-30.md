@@ -51,6 +51,16 @@ In their final check the panel found nothing false. They had these fixed:
 
 The cast is fictional throughout: Halden Freight, Priya Raman, Ruairí Kehoe, Adaeze Okonkwo at Brightwater, project Kestrel.
 
+### Home dashboard
+
+On the founder's request, the same panel designed each person's home screen, using only what the product does today. It sits on Your model › "What people actually do"; the setup screen stays on Home.
+- **Ready band:** "Ready. Double-tap your hotkey and talk in any app. Dopple works where you type. You don't need to stay here."
+- **Your model:** built on a small open-source model; the personal layer learns only from your recordings and corrections; transcription runs on this Mac; reading done; latest update check "Now in use".
+- **Recent dictations:** three, with replay and right/wrong.
+- **Word lists.**
+- **Boardroom:** record a call, the last call with Speaker 3, the notes reminders come from, and voice profiles.
+- **Left out:** counts, progress, a train button, team or company elements, calendar, search.
+
 ## Open questions for the founder (and what the site says until they are answered)
 1. **Cross-company pooling** (role/industry layers): will it be opt-in? Meanwhile: "Each person's personal layer learns only from them."
 2. **Where clean-up/rewriting and Boardroom processing run**, and whether anything calls an outside model. Meanwhile: only "Transcription runs on the Mac."

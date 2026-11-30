@@ -3,7 +3,7 @@
 // for the website; they only show things the product does today. Names and
 // messages are illustrative.
 interface Props {
-  name: 's1-update' | 's1-update-crop' | 's2-learned' | 's3-assistant' | 's4-boardroom' | 's5-setup';
+  name: 's1-update' | 's1-update-crop' | 's2-learned' | 's3-assistant' | 's4-boardroom' | 's5-setup' | 's6-dashboard';
   alt: string;
   caption?: string;
   eager?: boolean;
@@ -15,6 +15,7 @@ const sizes: Record<Props['name'], [number, number]> = {
   's3-assistant': [872, 442],
   's4-boardroom': [1012, 652],
   's5-setup': [872, 564],
+  's6-dashboard': [1092, 855],
 };
 const { name, alt, caption, eager = false } = Astro.props;
 const [w, h] = sizes[name];

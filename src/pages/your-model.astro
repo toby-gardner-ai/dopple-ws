@@ -73,14 +73,14 @@ const answers = [
       </p>
       <div class="gate-wrap"><UpdateCheck /></div>
       <div class="update-shot">
-        <Shot name="s1-update" alt="Dopple's Your model window for Priya Raman: built on a small open-source speech model, fine-tuned for her; learns from her recordings and corrections; transcription runs on this Mac. Update checks: the latest was tested on her speech, scored better and is now in use; an earlier one didn't score better, so she kept her current model." caption="What a person sees: their model, what it learns from, and each update check." />
+        <Shot name="s1-update" alt="Dopple's Your model window for Priya Raman: built on a small open-source speech model, fine-tuned for her; her personal layer learns only from her recordings and corrections; transcription runs on this Mac. Update checks: the latest was tested on her speech, scored better and is now in use; an earlier one didn't score better, so she kept her current model." caption="What a person sees: their model, what it learns from, and each update check." />
       </div>
     </div>
   </section>
 
   <!-- Where the effort actually goes. -->
   <section class="section" aria-labelledby="effort">
-    <div class="wrap pair">
+    <div class="wrap stacked">
       <div class="prose">
         <h2 id="effort">What people actually do</h2>
         <p>
@@ -94,7 +94,11 @@ const answers = [
         </p>
       </div>
       <div class="shots">
-        <Shot name="s5-setup" alt="Dopple's setup screen: Give your model a head start. A short passage to read aloud once, with recording in progress and a Finish button. After this, just fix words as you normally would." caption="The whole setup: one short read-through." />
+        <Shot
+          name="s6-dashboard"
+          alt="Priya Raman's Dopple home screen. A ready band: double-tap your hotkey and talk in any app. Her model is built on a small open-source speech model fine-tuned for her, her personal layer learns only from her recordings and corrections, transcription runs on this Mac, and the latest update check scored better and is now in use. Recent dictations with replay and right or wrong buttons. Word lists with Brightwater account active. Boardroom: record a call, yesterday's call with Speaker 3, reminders from Kestrel pilot notes, and voice profiles."
+          caption="Each person’s home screen: their model, their recent dictations, their word lists and calls. Nothing to administer."
+        />
       </div>
     </div>
   </section>
@@ -200,6 +204,11 @@ const answers = [
   .shots {
     display: grid;
     gap: 2.5rem;
+  }
+
+  .stacked .shots {
+    max-width: 68rem;
+    margin-top: 2.5rem;
   }
 
   .table-wrap {
