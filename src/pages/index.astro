@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
-import HeroEdit from '../components/HeroEdit.astro';
+import EditDemo from '../components/EditDemo.astro';
+import Voiceprint from '../components/Voiceprint.astro';
 import Shot from '../components/Shot.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { SITE } from '../config';
@@ -22,24 +23,27 @@ import { SITE } from '../config';
           <a class="text-link" href="/your-model/#what-runs-where">See what runs where</a>
         </div>
       </div>
-      <HeroEdit />
+      <div class="hero-art"><Voiceprint /></div>
     </div>
   </section>
 
   <!-- The problem: the buyer's project, and what goes wrong. -->
   <section class="section" aria-labelledby="problem">
-    <div class="wrap prose">
-      <h2 id="problem">Mistakes don’t stay in the notes anymore.</h2>
-      <p class="lead">
-        You’re rolling out AI to your staff. And as notes flow straight into other tools, nobody is left to catch the
-        mistakes. A wrong name or a misplaced action item just travels, with your name on it.
-      </p>
-      <p>
-        Voice should make your people faster. But most voice tools hand back a raw transcript: the ums, the false starts,
-        your product names spelled three different ways. People spend the time they saved fixing it, and soon they stop
-        using it.
-      </p>
-      <p>And every time the model behind a tool changes, you’re left hoping it didn’t get worse.</p>
+    <div class="wrap problem">
+      <div class="prose">
+        <h2 id="problem">Mistakes don’t stay in the notes anymore.</h2>
+        <p class="lead">
+          You’re rolling out AI to your staff. And as notes flow straight into other tools, nobody is left to catch the
+          mistakes. A wrong name or a misplaced action item just travels, with your name on it.
+        </p>
+        <p>
+          Voice should make your people faster. But most voice tools hand back a raw transcript: the ums, the false starts,
+          your product names spelled three different ways. People spend the time they saved fixing it, and soon they stop
+          using it.
+        </p>
+        <p>And every time the model behind a tool changes, you’re left hoping it didn’t get worse.</p>
+      </div>
+      <EditDemo />
     </div>
   </section>
 
@@ -231,9 +235,34 @@ import { SITE } from '../config';
     margin-top: 2rem;
   }
 
+  /* On narrow screens the voiceprint leads, above the headline. */
+  .hero-art {
+    order: -1;
+    width: min(72vw, 19rem);
+    margin: -1rem auto -1.5rem;
+  }
+
   @media (min-width: 1040px) {
     .hero-grid {
       grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    }
+    .hero-art {
+      order: 0;
+      width: min(100%, 36rem);
+      margin: -2rem -1rem -2rem auto;
+    }
+  }
+
+  /* Problem, with the edit demo beside it */
+  .problem {
+    display: grid;
+    gap: 3rem 5rem;
+    align-items: start;
+  }
+
+  @media (min-width: 1040px) {
+    .problem {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
     }
   }
 

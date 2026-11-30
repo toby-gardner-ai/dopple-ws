@@ -1,7 +1,8 @@
 ---
-// The live demo beside the home page headline. On load it plays once: a messy
-// spoken sentence appears word by word, the filler gets struck out, and what's
-// left settles into clean text. Without JavaScript, or with reduced motion,
+// The "what you say, and what Dopple writes" demo, beside the problem section
+// on the home page. It plays once when it scrolls into view: a messy spoken
+// sentence appears word by word, the filler gets struck out, and what's left
+// settles into clean text. Without JavaScript, or with reduced motion,
 // visitors see the clean sentence straight away.
 
 type Token = { s: string; w?: string; cut?: boolean; brk?: boolean; pause?: boolean };
@@ -28,7 +29,7 @@ const tokens: Token[] = [
 const final = 'Say what you mean. Dopple writes what you meant.';
 ---
 
-<div class="hero-edit" data-hero-edit>
+<div class="edit-demo dark" data-edit-demo>
   <p class="label">What you say, and what Dopple writes</p>
   <p class="demo-text">
     <span class="sr-only">Example: you say “So, um, you just say what you mean, and — and Dopple, like, writes what you meant.” Dopple writes “{final}”</span>
@@ -70,7 +71,7 @@ const final = 'Say what you mean. Dopple writes what you meant.';
 </div>
 
 <script>
-  const root = document.querySelector<HTMLElement>('[data-hero-edit]');
+  const root = document.querySelector<HTMLElement>('[data-edit-demo]');
   const box = root?.querySelector<HTMLElement>('.edit');
   const replay = root?.querySelector<HTMLButtonElement>('.replay');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -155,13 +156,22 @@ const final = 'Say what you mean. Dopple writes what you meant.';
     } else {
       replay.hidden = false;
       replay.addEventListener('click', () => play());
-      play();
+      // Play the first time most of it is on screen, so people see it happen.
+      const seen = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry.isIntersecting) return;
+          seen.disconnect();
+          play();
+        },
+        { threshold: 0.6 },
+      );
+      seen.observe(root);
     }
   }
 </script>
 
 <style>
-  .hero-edit {
+  .edit-demo {
     padding: clamp(1.4rem, 1rem + 1.5vw, 2rem);
     border: 1px solid var(--graphite-line);
     border-radius: 18px;
@@ -288,7 +298,7 @@ const final = 'Say what you mean. Dopple writes what you meant.';
     transition: opacity 400ms ease;
   }
 
-  .hero-edit:has(.pre) .status {
+  .edit-demo:has(.pre) .status {
     opacity: 0;
   }
 

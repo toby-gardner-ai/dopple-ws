@@ -208,21 +208,24 @@ code{font-size:14px;color:var(--cyan-ink);overflow-wrap:anywhere}
 
   // ---- Drawing ------------------------------------------------------------
 
-  const fieldCache = new WeakMap();
+  // Fields are cached per shape (energy rounded to 1/24) and rotated when
+  // drawn, so a spinning pattern only recomputes when the voice changes it.
+  const fieldCache = new Map();
+  const FIELD_CACHE_MAX = 48;
 
   /** Render the folded Chladni field into an offscreen canvas. */
-  function chladniField(size, p, phase, palette) {
-    let c = fieldCache.get(palette) || null;
-    if (!c || c.width !== size) {
-      c = typeof OffscreenCanvas !== 'undefined' ? new OffscreenCanvas(size, size) : Object.assign(document.createElement('canvas'), { width: size, height: size });
-      fieldCache.set(palette, c);
-    }
+  function chladniField(size, p, palette) {
+    const energy = Math.round(clamp(p.energy, 0, 1) * 24) / 24;
+    const key = [palette.field.join(','), size, Math.max(3, p.petals), p.n, p.m, energy].join('|');
+    const hit = fieldCache.get(key);
+    if (hit) { fieldCache.delete(key); fieldCache.set(key, hit); return hit; }
+    const c = typeof OffscreenCanvas !== 'undefined' ? new OffscreenCanvas(size, size) : Object.assign(document.createElement('canvas'), { width: size, height: size });
     const ctx = c.getContext('2d');
     const img = ctx.createImageData(size, size);
     const d = img.data;
     const k = Math.max(3, p.petals);
     const wedge = TAU / k;
-    const eps = 0.06 + 0.05 * (1 - p.energy);
+    const eps = 0.06 + 0.05 * (1 - energy);
     const [r1, g1, b1] = palette.field;
     for (let y = 0; y < size; y++) {
       for (let x = 0; x < size; x++) {
@@ -232,7 +235,7 @@ code{font-size:14px;color:var(--cyan-ink);overflow-wrap:anywhere}
         const i = (y * size + x) * 4;
         if (r > 1) { d[i + 3] = 0; continue; }
         // Fold the angle into one mirrored wedge → k-fold mandala symmetry.
-        let th = Math.atan2(uy, ux) + phase;
+        let th = Math.atan2(uy, ux);
         th = ((th % wedge) + wedge) % wedge;
         th = Math.abs(th - wedge / 2);
         const fx = r * Math.cos(th) * 0.92;
@@ -240,11 +243,13 @@ code{font-size:14px;color:var(--cyan-ink);overflow-wrap:anywhere}
         const z = Math.cos(p.n * Math.PI * fx) * Math.cos(p.m * Math.PI * fy) - Math.cos(p.m * Math.PI * fx) * Math.cos(p.n * Math.PI * fy);
         const glow = Math.exp(-(z * z) / (eps * eps));
         const vignette = Math.pow(Math.max(0, 1 - r / 0.94), 0.9);
-        const a = clamp(glow * vignette * (0.55 + 0.6 * p.energy), 0, 1);
+        const a = clamp(glow * vignette * (0.55 + 0.6 * energy), 0, 1);
         d[i] = r1; d[i + 1] = g1; d[i + 2] = b1; d[i + 3] = a * 255;
       }
     }
     ctx.putImageData(img, 0, 0);
+    fieldCache.set(key, c);
+    if (fieldCache.size > FIELD_CACHE_MAX) fieldCache.delete(fieldCache.keys().next().value);
     return c;
   }
 
@@ -258,7 +263,8 @@ code{font-size:14px;color:var(--cyan-ink);overflow-wrap:anywhere}
    * @param ctx    2D context (draw on a dark background)
    * @param cx,cy  centre, radius in px
    * @param p      { petals, n, m, detail, energy }
-   * @param opts   { phase, palette: 'signal'|'muted', fieldRes, rings, glow }
+   * @param opts   { phase, palette: 'signal'|'muted', fieldRes, rings, glow,
+   *                 softGlow: cheaper ring glow for large animated canvases }
    */
   function draw(ctx, cx, cy, radius, p, opts = {}) {
     const phase = opts.phase || 0;
@@ -281,10 +287,14 @@ code{font-size:14px;color:var(--cyan-ink);overflow-wrap:anywhere}
 
     // 1. Chladni field
     const res = opts.fieldRes || 220;
-    const field = chladniField(res, p, phase * 0.35, palette);
+    const field = chladniField(res, p, palette);
     ctx.globalAlpha = 0.85 * glow;
     ctx.imageSmoothingEnabled = true;
-    ctx.drawImage(field, cx - radius, cy - radius, radius * 2, radius * 2);
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(-phase * 0.35);
+    ctx.drawImage(field, -radius, -radius, radius * 2, radius * 2);
+    ctx.restore();
     ctx.globalAlpha = 1;
 
     // 2. Harmonograph rings, all locked to the same k-fold symmetry so they
@@ -310,10 +320,21 @@ code{font-size:14px;color:var(--cyan-ink);overflow-wrap:anywhere}
       const accent = i === Math.floor(rings * 0.45);
       const alpha = (accent ? 0.75 : 0.12 + 0.3 * (1 - Math.abs(t - 0.5) * 1.4)) * glow;
       const colour = accent ? palette.accent : palette.ring;
+      const width = Math.max(0.7, radius / 300) * (accent ? 1.5 : 1);
+      if (opts.softGlow) {
+        // Cheaper than shadowBlur: a wide faint stroke under the line.
+        ctx.strokeStyle = `rgba(${colour},${Math.max(0.015, alpha * 0.09)})`;
+        ctx.lineWidth = width + radius * 0.032 * glow;
+        ctx.stroke();
+        ctx.strokeStyle = `rgba(${colour},${Math.max(0.02, alpha * 0.18)})`;
+        ctx.lineWidth = width + radius * 0.012 * glow;
+        ctx.stroke();
+      } else {
+        ctx.shadowColor = `rgba(${colour},${0.8 * glow})`;
+        ctx.shadowBlur = radius * 0.025 * glow;
+      }
       ctx.strokeStyle = `rgba(${colour},${Math.max(0.05, alpha)})`;
-      ctx.lineWidth = Math.max(0.7, radius / 300) * (accent ? 1.5 : 1);
-      ctx.shadowColor = `rgba(${colour},${0.8 * glow})`;
-      ctx.shadowBlur = radius * 0.025 * glow;
+      ctx.lineWidth = width;
       ctx.stroke();
     }
     ctx.shadowBlur = 0;
@@ -357,6 +378,7 @@ code{font-size:14px;color:var(--cyan-ink);overflow-wrap:anywhere}
     for (let tau = minLag; tau <= maxLag; tau++) {
       if (cm[tau] < threshold) {
         while (tau + 1 <= maxLag && cm[tau + 1] < cm[tau]) tau++;
+        if (tau >= maxLag) return 0; // still falling at the edge: no clear period
         const a = cm[tau - 1], b = cm[tau], c = cm[tau + 1];
         const shift = (a - 2 * b + c) ? (a - c) / (2 * (a - 2 * b + c)) : 0;
         return sampleRate / (tau + shift);

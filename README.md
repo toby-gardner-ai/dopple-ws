@@ -17,7 +17,8 @@ npm run preview   # builds, then runs the full site with the forms on http://loc
 | Site name, description, the "Request a demo" button, analytics token | `src/config.ts` |
 | Navigation links | `NAV` in `src/config.ts` |
 | Home page | `src/pages/index.astro` |
-| Home page live demo (the self-editing sentence) | `src/components/HeroEdit.astro` |
+| Home page voiceprint (beside the headline) | `src/components/Voiceprint.astro`, drawn by `src/lib/cymatics.js` from the demo voice in `src/lib/voiceprint-demo.json` |
+| Home page self-editing sentence (beside "Mistakes don't stay in the notes") | `src/components/EditDemo.astro` |
 | Your model page, including the "Questions to ask any voice AI" table (confirmed answers only) | `src/pages/your-model.astro` |
 | Dictation page | `src/pages/dictation.astro` |
 | Boardroom page | `src/pages/boardroom.astro` |
