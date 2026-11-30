@@ -60,7 +60,7 @@ One-time setup, about two minutes:
 4. Build command: `npm run build`. Deploy command: `npx wrangler deploy`.
 5. Select **Deploy**.
 
-After that, every push to `main` deploys automatically, and pushes to other branches get their own preview URL. The site lives at `https://dopple-ws.<your-account>.workers.dev`. Once you know the exact URL, put it in `site` in `astro.config.mjs`.
+After that, every push to `main` deploys automatically, and pushes to other branches get their own preview URL. The site lives at https://dopple-ws.yukipukibear.workers.dev.
 
 If the first build fails on the database step, create a D1 database named `dopple-leads` in the dashboard, add its ID to `wrangler.jsonc` as `"database_id"`, and push again.
 
